@@ -1089,16 +1089,33 @@
         background: #faf6ee !important;
         border: 1px solid #d8cfc0 !important;
       }
-      input, textarea {
+      input {
         border: 1px solid #cbbda8 !important;
         background: #fffdf9 !important;
         padding: 6px 9px !important;
         min-height: auto !important;
-        height: auto !important;
-        overflow: visible !important;
-        resize: none !important;
         font-size: 9.8pt !important;
         color: #14100f !important;
+      }
+      textarea {
+        display: none !important;
+      }
+      .print-expanded-text {
+        display: block !important;
+        border: 1px solid #cbbda8 !important;
+        background: #fffdf9 !important;
+        padding: 7px 10px !important;
+        border-radius: 8px !important;
+        font-size: 9.8pt !important;
+        line-height: 1.45 !important;
+        color: #14100f !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow: visible !important;
+        height: auto !important;
+        min-height: 0 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
       .summary-hero, .expectation-box, .balance-panel, .sensory-block, .summary-details-box {
         padding: 10px 12px !important;
@@ -1107,6 +1124,10 @@
     }
 
     .print-header {
+      display: none;
+    }
+
+    .print-expanded-text {
       display: none;
     }
 
@@ -2942,6 +2963,8 @@ let currentStep = 0;
       document.getElementById("cellarFilterType").addEventListener("change", renderCellar);
       document.getElementById("importJsonInput").addEventListener("change", importCellar);
 
+      window.addEventListener("beforeprint", buildPrintExpandedTextareas);
+      window.addEventListener("afterprint", removePrintExpandedTextareas);
       renderDefectsBoxes();
       updateBalance();
       updateTempFeedback();
@@ -3322,6 +3345,20 @@ let currentStep = 0;
       return Math.min(99, Math.max(70, Math.round(raw)));
     }
 
+    function buildPrintExpandedTextareas() {
+      removePrintExpandedTextareas();
+      document.querySelectorAll("textarea").forEach(ta => {
+        const div = document.createElement("div");
+        div.className = "print-expanded-text";
+        div.textContent = ta.value || "";
+        ta.insertAdjacentElement("afterend", div);
+      });
+    }
+
+    function removePrintExpandedTextareas() {
+      document.querySelectorAll(".print-expanded-text").forEach(el => el.remove());
+    }
+
     function printTastingSheet() {
       applyCharmatInhibition();
       const evoInput = document.getElementById("glassEvolution");
@@ -3354,14 +3391,16 @@ let currentStep = 0;
       else revCard.classList.remove("print-hide-empty");
 
       syncPrintGlossaryOption();
+      buildPrintExpandedTextareas();
       window.print();
 
       setTimeout(() => {
+        removePrintExpandedTextareas();
         evoBox.classList.remove("print-hide-empty");
         comBox.classList.remove("print-hide-empty");
         revCard.classList.remove("print-hide-empty");
         revPairs.forEach(([, fldId]) => document.getElementById(fldId).classList.remove("print-hide-field"));
-      }, 600);
+      }, 700);
     }
 
     function getPairingSuggestion() {
