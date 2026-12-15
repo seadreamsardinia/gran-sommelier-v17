@@ -1090,11 +1090,15 @@
         border: 1px solid #d8cfc0 !important;
       }
       input, textarea {
-        border: 1px solid #d5cbbd !important;
-        background: #faf8f5 !important;
+        border: 1px solid #cbbda8 !important;
+        background: #fffdf9 !important;
         padding: 6px 9px !important;
         min-height: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        resize: none !important;
         font-size: 9.8pt !important;
+        color: #14100f !important;
       }
       .summary-hero, .expectation-box, .balance-panel, .sensory-block, .summary-details-box {
         padding: 10px 12px !important;
@@ -2874,6 +2878,7 @@ let currentStep = 0;
         applyCharmatInhibition();
         renderExpectationCard();
         renderDidacticVerificationBoxes();
+        renderFinalSummary();
         updateTempFeedback();
         syncPrintGlossaryOption();
       });
@@ -3084,6 +3089,16 @@ let currentStep = 0;
       });
     }
 
+    function formatExpectedScoresOnlyHtml() {
+      const exp = getExpectedTasteProfile();
+      const parts = TASTE_DIMENSIONS.map(d => {
+        const shortLbl = d.label.split(" ")[0];
+        const val = exp[d.id] ?? 3;
+        return `<strong>${escapeHtml(shortLbl)}:</strong> ${val}/5`;
+      });
+      return `<div class="exp-row" style="margin-top:6px;"><strong>Punteggi attesi:</strong> ${parts.join(" · ")}</div>`;
+    }
+
     function renderDidacticVerificationBoxes() {
       const olfBox = document.getElementById("didacticOlfContainer");
       const gusBox = document.getElementById("didacticGusContainer");
@@ -3108,11 +3123,11 @@ let currentStep = 0;
           </div>
       ` : "";
 
-      const buildHtml = (guideLabel, guideText, title, subtitle) => `
+      const buildHtml = (guideLabel, guideText, title, subtitle, isRawHtml = false) => `
         ${guideText ? `
           <div class="expectation-box" style="margin-top:0;margin-bottom:12px;">
             <strong class="box-title">Guida didattica all'assaggio — ${guideLabel}</strong>
-            <div class="exp-row">${escapeHtml(guideText)}</div>
+            <div class="exp-row">${isRawHtml ? guideText : escapeHtml(guideText)}</div>
           </div>
         ` : ""}
         ${currentExpectedTags.length ? `
@@ -3132,9 +3147,10 @@ let currentStep = 0;
       );
       gusBox.innerHTML = buildHtml(
         "Gusto e palato attesi",
-        currentExpectationTaste,
+        currentExpectationTaste ? `${escapeHtml(currentExpectationTaste)}${formatExpectedScoresOnlyHtml()}` : "",
         "Verifica sapori e sensazioni gustative attese",
-        "Conferma (✓) o sottrai (✕) le sensazioni previste al palato, poi regola i livelli da 1 a 5 qui sotto:"
+        "Conferma (✓) o sottrai (✕) le sensazioni previste al palato, poi regola i livelli da 1 a 5 qui sotto:",
+        true
       );
 
       [olfBox, gusBox].forEach(container => {
