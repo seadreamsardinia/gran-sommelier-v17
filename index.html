@@ -1,0 +1,3680 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Gran Sommelier — Scheda di Degustazione & Atlante Vini Sardi</title>
+  <!-- Favicon SVG integrata -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235a1527' stroke='%23d4af37' stroke-width='3'/%3E%3Cpath d='M22 14h20l-2 15c-1 6-5 10-8 10s-7-4-8-10l-2-15z' fill='%23f7f2e7'/%3E%3Cpath d='M23.5 23h17l-1 6c-.8 4.8-4 8-7.5 8s-6.7-3.2-7.5-8l-1-6z' fill='%238c1d38'/%3E%3Crect x='30.5' y='39' width='3' height='11' fill='%23d4af37'/%3E%3Cellipse cx='32' cy='51' rx='9' ry='2.5' fill='%23d4af37'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f8f4ec;
+      --bg-card: #ffffff;
+      --bg-soft: #f2ebe0;
+      --text: #241b18;
+      --text-muted: #665852;
+      --primary: #5e1628;
+      --primary-hover: #470f1d;
+      --accent: #b88c2e;
+      --accent-soft: #f6eed8;
+      --border: #dfd5c5;
+      --success: #246b43;
+      --warn: #b36b12;
+      --danger: #a62639;
+      --shadow: 0 4px 18px rgba(45, 22, 18, 0.08);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #171211;
+      --bg-card: #221b19;
+      --bg-soft: #2c2320;
+      --text: #f3ece4;
+      --text-muted: #b5a69c;
+      --primary: #9e2d48;
+      --primary-hover: #b83756;
+      --accent: #d9b154;
+      --accent-soft: #332a1d;
+      --border: #3d312d;
+      --success: #45a870;
+      --warn: #e09638;
+      --danger: #e05267;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      overscroll-behavior-y: contain;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #4b101f 0%, #6c1a2f 100%);
+      color: #fffaf2;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .header-top {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #fffaf2;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .brand-datetime {
+      font-size: 0.78rem;
+      color: #f3dfb3;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fffaf2;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 38px;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 820px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .stepper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step-pill {
+      flex: 1 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .step-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Forms — Single column on narrow mobile, 2 cols on wider screens */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid.two-cols {
+        grid-template-columns: 1fr 1fr;
+      }
+      .span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    /* Quick Filter Pills in Step 1 */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .f-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .f-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Style variant bar inside expectation box */
+    .variant-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(184, 140, 46, 0.45);
+    }
+
+    .v-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--bg-card);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .v-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Non-blocking Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--primary);
+      color: #fffaf2;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Search & Quick Atlas */
+    .search-box {
+      position: relative;
+    }
+
+    .search-results {
+      margin-top: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--bg);
+      display: none;
+    }
+
+    .search-results.open {
+      display: block;
+    }
+
+    .search-item {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .search-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-item:hover {
+      background: var(--accent-soft);
+    }
+
+    .search-item strong {
+      font-size: 0.94rem;
+      color: var(--primary);
+    }
+
+    .search-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Expectation Box */
+    .expectation-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .expectation-box strong.box-title {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+
+    .exp-row {
+      margin-bottom: 5px;
+    }
+
+    /* Didactic Verification Bar (Conferma / Aggiungi / Sottrai) */
+    .didactic-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .didactic-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .didactic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .d-chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .d-chip.confirmed {
+      background: rgba(36, 107, 67, 0.16);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .d-chip.removed {
+      background: rgba(166, 38, 57, 0.12);
+      border-color: var(--danger);
+      color: var(--danger);
+      text-decoration: line-through;
+    }
+
+    /* Rating Buttons 1-5 */
+    .scale-group {
+      margin-bottom: 14px;
+    }
+
+    .scale-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .scale-buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .scale-btn {
+      padding: 11px 4px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .scale-btn.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Aroma Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Balance Meter */
+    .balance-panel {
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .balance-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2b6cb0 0%, #38a169 50%, #c53030 100%);
+      position: relative;
+      margin: 12px 0;
+    }
+
+    .balance-marker {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--primary);
+      position: absolute;
+      top: -4px;
+      transform: translateX(-50%);
+      transition: left 0.25s ease;
+    }
+
+    /* Editorial Summary Layout */
+    .summary-hero {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .summary-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px 14px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+    }
+
+    @media (min-width: 560px) {
+      .summary-meta-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .alignment-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .alignment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .alignment-meter {
+      height: 8px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .alignment-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--success) 100%);
+      border-radius: 999px;
+    }
+
+    .sensory-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .summary-details-box {
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+      line-height: 1.58;
+    }
+
+    /* Sensory Radar/Bars */
+    .sensory-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .s-row {
+      display: grid;
+      grid-template-columns: 115px 1fr 34px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .s-track {
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .s-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #1e1508;
+      border-color: var(--accent);
+    }
+
+    /* Alert / Service Feedback */
+    .status-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .status-ok { background: rgba(36, 107, 67, 0.14); color: var(--success); }
+    .status-warn { background: rgba(179, 107, 18, 0.14); color: var(--warn); }
+    .status-bad { background: rgba(166, 38, 57, 0.14); color: var(--danger); }
+
+    /* Footer Credits — Centered */
+    .app-footer {
+      max-width: 820px;
+      margin: 22px auto 12px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .app-footer strong {
+      color: var(--text);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      z-index: 100;
+      box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.07);
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 4px;
+      min-height: 54px;
+      touch-action: manipulation;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      position: relative;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 36px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #1e1508;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 3px;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Cellar List */
+    .cellar-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: var(--bg);
+    }
+
+    .cellar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+
+    /* Blind mode blur */
+    .blind-hidden {
+      filter: blur(7px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .blind-banner {
+      background: var(--primary);
+      color: #fffaf2;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Inline (i) Term Info Button & Popover */
+    .label-with-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .info-i-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary);
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      touch-action: manipulation;
+      vertical-align: middle;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .info-i-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .term-popover-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 250;
+    }
+
+    .term-popover-backdrop.open {
+      display: flex;
+    }
+
+    .term-popover-box {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1.5px solid var(--accent);
+      border-radius: 15px;
+      max-width: 460px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .print-glossary-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    /* Print-Only Glossary at end of tasting sheet */
+    .print-glossary {
+      display: none;
+    }
+
+    @media print {
+      .info-i-btn, .term-popover-backdrop {
+        display: none !important;
+      }
+      .print-glossary {
+        display: block !important;
+        margin-top: 14px !important;
+        padding-top: 10px !important;
+        border-top: 1.5px solid #5e1628 !important;
+        break-inside: avoid;
+      }
+      .print-glossary.print-glossary-disabled {
+        display: none !important;
+      }
+      .print-glossary h4 {
+        margin: 0 0 8px 0 !important;
+        font-size: 11pt !important;
+        color: #5e1628 !important;
+        break-after: avoid;
+      }
+      .glossary-item {
+        margin-bottom: 6px !important;
+        font-size: 9pt !important;
+        line-height: 1.38 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .glossary-example {
+        color: #4a3f3a !important;
+        font-style: italic;
+      }
+    }
+
+    /* Print & PDF Editorial Styles */
+    @page {
+      size: A4 portrait;
+      margin: 14mm 14mm 16mm 14mm;
+    }
+
+    @media print {
+      header, .bottom-nav, .stepper, .btn-row, .no-print, .toast-msg, .modal-backdrop {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #1a1514 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10.5pt;
+        line-height: 1.42;
+      }
+      main {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+      .card-header {
+        border-bottom: 1.5px solid #5e1628 !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 12px !important;
+        break-after: avoid;
+      }
+      .print-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #5e1628;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        break-after: avoid;
+      }
+      .summary-hero, .expectation-box, .balance-panel, .sensory-block, .summary-details-box, .print-note-box {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .s-row {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .s-track {
+        border: 1px solid #cbbda8 !important;
+        background: #f2ebe0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .s-fill, .balance-bar, .tag, .expectation-box, .balance-panel, .summary-hero {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .app-footer {
+        margin-top: 14px !important;
+        padding-top: 8px !important;
+        border-top: 1px solid #d8cfc0;
+        font-size: 8.5pt !important;
+        break-inside: avoid !important;
+      }
+      .print-hide-empty, .print-hide-field {
+        display: none !important;
+      }
+      #wineryReviewCard {
+        padding: 10px 12px !important;
+        margin-top: 10px !important;
+        background: #faf6ee !important;
+        border: 1px solid #d8cfc0 !important;
+      }
+      input, textarea {
+        border: 1px solid #d5cbbd !important;
+        background: #faf8f5 !important;
+        padding: 6px 9px !important;
+        min-height: auto !important;
+        font-size: 9.8pt !important;
+      }
+      .summary-hero, .expectation-box, .balance-panel, .sensory-block, .summary-details-box {
+        padding: 10px 12px !important;
+        margin-bottom: 9px !important;
+      }
+    }
+
+    .print-header {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#3a0a16" stroke="#e0bc64" stroke-width="2.5"/>
+          <path d="M21 14h22l-2.2 15.5c-1 6.2-5 10.2-8.8 10.2s-7.8-4-8.8-10.2L21 14z" fill="#fffaf2"/>
+          <path d="M22.8 23.5h18.4l-1.1 6c-.8 4.8-4 8-8.1 8s-7.3-3.2-8.1-8l-1.1-6z" fill="#8f1d38"/>
+          <rect x="30.5" y="39.5" width="3" height="11" fill="#e0bc64"/>
+          <ellipse cx="32" cy="51.5" rx="9.5" ry="2.5" fill="#e0bc64"/>
+        </svg>
+        <div class="brand-text">
+          <h1 class="brand-title">Gran Sommelier</h1>
+          <div class="brand-datetime" id="liveClock">Caricamento data e ora...</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeBtn" title="Cambia tema chiaro/scuro">🌙</button>
+        <button class="icon-btn" id="newBtn" title="Inizia nuova scheda">↺ Nuova</button>
+        <button class="icon-btn" id="helpBtn" title="Guida rapida">?</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Print Header -->
+    <div class="print-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="36" height="36" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="30" fill="#5e1628" stroke="#b88c2e" stroke-width="3"/>
+          <path d="M21 14h22l-2.2 15.5c-1 6.2-5 10.2-8.8 10.2s-7.8-4-8.8-10.2L21 14z" fill="#fffaf2"/>
+          <path d="M22.8 23.5h18.4l-1.1 6c-.8 4.8-4 8-8.1 8s-7.3-3.2-8.1-8l-1.1-6z" fill="#8f1d38"/>
+          <rect x="30.5" y="39.5" width="3" height="11" fill="#b88c2e"/>
+          <ellipse cx="32" cy="51.5" rx="9.5" ry="2.5" fill="#b88c2e"/>
+        </svg>
+        <div>
+          <strong style="font-size:1.2rem;color:#5e1628;">Gran Sommelier</strong><br/>
+          <small id="printDateInfo"></small>
+        </div>
+      </div>
+      <div style="text-align:right;font-size:0.82rem;color:#555;">Scheda di Degustazione</div>
+    </div>
+
+    <!-- VIEW 1: DEGUSTAZIONE GUIDATA -->
+    <section id="view-degusta" class="view active">
+      <div class="stepper" id="stepper">
+        <button class="step-pill active" data-step="0">1. Etichetta</button>
+        <button class="step-pill" data-step="1">2. Servizio</button>
+        <button class="step-pill" data-step="2">3. Vista</button>
+        <button class="step-pill" data-step="3">4. Olfatto</button>
+        <button class="step-pill" data-step="4">5. Gusto</button>
+        <button class="step-pill" data-step="5">6. Sintesi</button>
+      </div>
+
+      <!-- STEP 1: IDENTITÀ & ETICHETTA -->
+      <div class="card step-panel" data-step="0">
+        <div class="card-header">
+          <h2 class="card-title">1. Identità, Etichetta & Terroir</h2>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;cursor:pointer;background:var(--accent-soft);padding:5px 10px;border-radius:999px;">
+            <input type="checkbox" id="blindToggle" /> Degustazione alla cieca
+          </label>
+        </div>
+
+        <div id="blindBannerStep1" class="blind-banner" style="display:none;">
+          <span>🙈 <strong>Modalità alla cieca attiva:</strong> etichetta e aspettative sono oscurate per non influenzare l'assaggio.</span>
+          <button type="button" class="icon-btn" onclick="setBlindMode(false)">Svela ora</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Filtra rapidamente per tipologia di vino</label>
+            <div class="filter-pills" id="atlasFilterPills">
+              <button type="button" class="f-pill active" data-filter="all">Tutti</button>
+              <button type="button" class="f-pill" data-filter="Rosso">Rossi</button>
+              <button type="button" class="f-pill" data-filter="Bianco">Bianchi</button>
+              <button type="button" class="f-pill" data-filter="Spumante">Spumanti / Aperitivo</button>
+              <button type="button" class="f-pill" data-filter="Rosato">Rosati</button>
+              <button type="button" class="f-pill" data-filter="Dolce">Dolci / Ossidativi</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sardiniaAtlas">Atlante Vini & Terroir della Sardegna</label>
+            <select id="sardiniaAtlas">
+              <option value="">— Seleziona denominazione o terroir sardo (facoltativo) —</option>
+            </select>
+          </div>
+
+          <div class="field search-box">
+            <label for="quickSearch">Ricerca rapida per nome, vitigno o località</label>
+            <input type="text" id="quickSearch" placeholder="Es. Vermentino, Cagliari, Spumante Brut, Cannonau, Turriga..." autocomplete="off" />
+            <div class="search-results" id="searchResults"></div>
+            <span class="hint">Nessun campo è obbligatorio: puoi scegliere dall'atlante, cercare oppure scrivere direttamente sotto.</span>
+          </div>
+        </div>
+
+        <div id="expectationContainer"></div>
+        
+        <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+
+        <div class="form-grid two-cols" id="identityFields">
+          <div class="field span-2">
+            <div class="label-with-info"><label for="wineName">Nome Vino / Denominazione</label><button type="button" class="info-i-btn" title="Info su DOC, DOCG e IGT" onclick="openTermPopover('denominazioni')">i</button></div>
+            <input type="text" id="wineName" placeholder="Es. Tiscali — Cannonau di Sardegna Nepente di Oliena DOC" />
+          </div>
+
+          <div class="field">
+            <div class="label-with-info"><label for="wineType">Tipologia</label><button type="button" class="info-i-btn" title="Info su stili e spumantizzazione" onclick="openTermPopover('stili')">i</button></div>
+            <select id="wineType">
+              <option value="Rosso">Rosso</option>
+              <option value="Bianco">Bianco</option>
+              <option value="Rosato">Rosato</option>
+              <option value="Spumante Metodo Classico">Spumante Metodo Classico</option>
+              <option value="Spumante Charmat">Spumante Charmat</option>
+              <option value="Passito / Dolce">Passito / Dolce</option>
+              <option value="Liquoroso / Ossidativo">Liquoroso / Ossidativo</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="wineVintage">Annata</label>
+            <input type="text" id="wineVintage" placeholder="Es. 2021" />
+          </div>
+
+          <div class="field">
+            <label for="wineGrape">Vitigno/i Principale/i</label>
+            <input type="text" id="wineGrape" placeholder="Es. Cannonau 100%" />
+          </div>
+
+          <div class="field">
+            <label for="wineZone">Sottozona / Terroir</label>
+            <input type="text" id="wineZone" placeholder="Es. Nepente di Oliena — Sardegna" />
+          </div>
+
+          <div class="field">
+            <label for="wineProducer">Produttore / Cantina</label>
+            <input type="text" id="wineProducer" placeholder="Es. Az. Agr. Fratelli Puddu" />
+          </div>
+
+          <div class="field">
+            <label for="wineAbv">Gradazione (% Vol)</label>
+            <input type="number" step="0.1" id="wineAbv" placeholder="Es. 14" />
+          </div>
+
+          <div class="field">
+            <label for="tastingDateTime">Giorno, Data e Ora Degustazione</label>
+            <input type="text" id="tastingDateTime" />
+          </div>
+
+          <div class="field">
+            <label for="wineNotes">Note d'etichetta / Riferimenti</label>
+            <input type="text" id="wineNotes" placeholder="Es. 750 ml · Suoli granitici · Lotto..." />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="goStep(1)">Avanti: Servizio →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: SERVIZIO -->
+      <div class="card step-panel" data-step="1" style="display:none;">
+        <div class="card-header">
+          <h2 class="card-title">2. Temperatura di Servizio & Calice</h2>
+        </div>
+
+        <div class="form-grid two-cols">
+          <div class="field">
+            <label for="tempActual">Temperatura rilevata (°C)</label>
+            <input type="number" step="0.5" id="tempActual" placeholder="Es. 16" />
+          </div>
+          <div class="field">
+            <label for="tempTarget">Temperatura ideale consigliata (°C)</label>
+            <input type="number" step="0.5" id="tempTarget" value="16" />
+          </div>
+          <div class="field span-2">
+            <label for="glassType">Calice consigliato / utilizzato</label>
+            <select id="glassType">
+              <option value="Calice ampio da rosso strutturato">Calice ampio da rosso strutturato</option>
+              <option value="Calice media ampiezza da rosso giovane/rosato">Calice media ampiezza da rosso giovane/rosato</option>
+              <option value="Tulipano slanciato da bianco fresco">Tulipano slanciato da bianco fresco</option>
+              <option value="Calice ampio da bianco strutturato/evoluto">Calice ampio da bianco strutturato/evoluto</option>
+              <option value="Flûte / Tulipano da spumante">Flûte / Tulipano da spumante</option>
+              <option value="Calice piccolo da vino dolce/meditazione">Calice piccolo da vino dolce/meditazione</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="tempFeedback"></div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="goStep(0)">← Indietro</button>
+          <button class="btn btn-primary" onclick="goStep(2)">Avanti: Vista →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: ESAME VISIVO -->
+      <div class="card step-panel" data-step="2" style="display:none;">
+        <div class="card-header">
+          <h2 class="card-title">3. Esame Visivo</h2>
+        </div>
+
+        <div class="form-grid two-cols">
+          <div class="field">
+            <label for="visClarity">Limpidezza</label>
+            <select id="visClarity">
+              <option value="Cristallino">Cristallino</option>
+              <option value="Brillante">Brillante</option>
+              <option value="Limpido" selected>Limpido</option>
+              <option value="Abbastanza limpido">Abbastanza limpido</option>
+              <option value="Velato / Non filtrato">Velato / Non filtrato</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="visColor">Colore e Tonalità</label>
+            <select id="visColor">
+              <option value="Giallo paglierino scarico">Giallo paglierino scarico</option>
+              <option value="Giallo paglierino con riflessi verdolini">Giallo paglierino con riflessi verdolini</option>
+              <option value="Giallo dorato">Giallo dorato</option>
+              <option value="Giallo ambrato">Giallo ambrato</option>
+              <option value="Rosa tenue / Buccia di cipolla">Rosa tenue / Buccia di cipolla</option>
+              <option value="Rosa cerasuolo">Rosa cerasuolo</option>
+              <option value="Rosso porpora">Rosso porpora</option>
+              <option value="Rosso rubino" selected>Rosso rubino</option>
+              <option value="Rosso rubino con riflessi granati">Rosso rubino con riflessi granati</option>
+              <option value="Rosso granato">Rosso granato</option>
+              <option value="Rosso aranciato">Rosso aranciato</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="label-with-info"><label for="visConsistency">Consistenza (archetti/lacrime)</label><button type="button" class="info-i-btn" title="Info su consistenza" onclick="openTermPopover('consistenza')">i</button></div>
+            <select id="visConsistency">
+              <option value="Scorrevole">Scorrevole</option>
+              <option value="Abbastanza consistente">Abbastanza consistente</option>
+              <option value="Consistente" selected>Consistente</option>
+              <option value="Molto consistente / Glicerico">Molto consistente / Glicerico</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="label-with-info"><label for="visEffervescence">Effervescenza (se spumante/frizzante)</label><button type="button" class="info-i-btn" title="Info su perlage e stili spumante" onclick="openTermPopover('perlage')">i</button></div>
+            <select id="visEffervescence">
+              <option value="Assente (vino fermo)" selected>Assente (vino fermo)</option>
+              <option value="Leggera vivacità">Leggera vivacità</option>
+              <option value="Perlage fine e persistente">Perlage fine e persistente</option>
+              <option value="Perlage molto fine e continuo">Perlage molto fine e continuo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="goStep(1)">← Indietro</button>
+          <button class="btn btn-primary" onclick="goStep(3)">Avanti: Olfatto →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: ESAME OLFATTIVO (CON VERIFICA DIDATTICA) -->
+      <div class="card step-panel" data-step="3" style="display:none;">
+        <div class="card-header">
+          <h2 class="card-title">4. Esame Olfattivo — Verifica & Assaggio</h2>
+        </div>
+
+        <div id="didacticOlfContainer"></div>
+
+        <div class="form-grid two-cols">
+          <div class="field">
+            <div class="label-with-info"><label for="olfIntensity">Intensità olfattiva</label><button type="button" class="info-i-btn" title="Info su intensità olfattiva" onclick="openTermPopover('intensita')">i</button></div>
+            <select id="olfIntensity">
+              <option value="Poco intenso">Poco intenso</option>
+              <option value="Abbastanza intenso">Abbastanza intenso</option>
+              <option value="Intenso" selected>Intenso</option>
+              <option value="Molto intenso">Molto intenso</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="label-with-info"><label for="olfComplexity">Complessità</label><button type="button" class="info-i-btn" title="Info su complessità olfattiva" onclick="openTermPopover('complessita')">i</button></div>
+            <select id="olfComplexity">
+              <option value="Semplice / Immediato">Semplice / Immediato</option>
+              <option value="Abbastanza complesso">Abbastanza complesso</option>
+              <option value="Complesso" selected>Complesso</option>
+              <option value="Ampio e stratificato">Ampio e stratificato</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label>Aggiungi o seleziona altri profumi percepiti nel calice</label>
+          <div class="chips" id="aromaChips"></div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="olfNotes">Note olfattive libere (sfumature personali)</label>
+          <input type="text" id="olfNotes" placeholder="Es. Mirto, elicriso, ciliegia matura, pepe nero, macchia mediterranea..." />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="goStep(2)">← Indietro</button>
+          <button class="btn btn-primary" onclick="goStep(4)">Avanti: Gusto →</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: ESAME GUSTATIVO (CON VERIFICA DIDATTICA) -->
+      <div class="card step-panel" data-step="4" style="display:none;">
+        <div class="card-header">
+          <h2 class="card-title">5. Esame Gustativo — Conferma, Aggiungi o Sottrai</h2>
+        </div>
+
+        <div id="didacticGusContainer"></div>
+
+        <div id="tasteScales"></div>
+
+        <div class="balance-panel">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;">
+            <span>← Prevalenza Durezze <button type="button" class="info-i-btn" style="width:24px;height:24px;font-size:0.78rem;" title="Info su durezze, morbidezze e bilancia" onclick="openTermPopover('bilancia')">i</button></span>
+            <span>Equilibrio</span>
+            <span>Prevalenza Morbidezze →</span>
+          </div>
+          <div class="balance-bar">
+            <div class="balance-marker" id="balanceMarker" style="left:50%;"></div>
+          </div>
+          <div id="balanceText" style="font-size:0.88rem;font-weight:600;text-align:center;"></div>
+        </div>
+
+        <div class="form-grid two-cols" style="margin-top:14px;">
+          <div class="field">
+            <label for="gusBody">Struttura / Corpo</label>
+            <select id="gusBody">
+              <option value="Snello / Leggero">Snello / Leggero</option>
+              <option value="Di medio corpo">Di medio corpo</option>
+              <option value="Strutturato" selected>Strutturato</option>
+              <option value="Potente / Opulento">Potente / Opulento</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="label-with-info"><label for="gusPai">PAI — Persistenza Aromatica Intensa (secondi)</label><button type="button" class="info-i-btn" title="Info su PAI" onclick="openTermPopover('pai')">i</button></div>
+            <input type="number" id="gusPai" value="8" min="1" max="30" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <div class="label-with-info"><label for="gusRetronasal">Sapori e ritorni gustativi percepiti in bocca (retrolfatto)</label><button type="button" class="info-i-btn" title="Info su retrolfatto" onclick="openTermPopover('retrolfatto')">i</button></div>
+          <input type="text" id="gusRetronasal" placeholder="Es. Ritorno di frutti rossi maturi, mandorla amara, erbe aromatiche, finale sapido..." />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="goStep(3)">← Indietro</button>
+          <button class="btn btn-primary" onclick="goStep(5)">Avanti: Sintesi & Abbinamenti →</button>
+        </div>
+      </div>
+
+      <!-- STEP 6: SINTESI FINALE -->
+      <div class="card step-panel" data-step="5" style="display:none;">
+        <div class="card-header">
+          <h2 class="card-title">6. Scheda Finale, Confronto Didattico & Abbinamenti</h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="toggleBlindSummaryBtn" class="icon-btn" style="color:var(--primary);border-color:var(--border);display:none;" onclick="toggleBlindInSummary()">👁️ Svela / Nascondi etichetta</button>
+            <span class="tag" id="finalScoreBadge">Punteggio: --/100</span>
+          </div>
+        </div>
+
+        <div id="finalSummaryContent"></div>
+
+        <div class="form-grid" style="margin-top:14px;">
+          <div class="field print-note-box" id="evolutionFieldBox">
+            <label for="glassEvolution">Evoluzione nel calice (appena versato vs dopo qualche minuto)</label>
+            <input type="text" id="glassEvolution" placeholder="Es. Appena versato più fresco e chiuso, dopo qualche minuto si apre su note floreali, fruttate o speziate più ampie..." />
+          </div>
+          <div class="field print-note-box" id="commentFieldBox">
+            <label for="personalComment">Commento personale / Occasione d'uso</label>
+            <textarea id="personalComment" placeholder="Annota le tue impressioni finali, abbinamento provato, giudizio complessivo..."></textarea>
+          </div>
+        </div>
+
+        <div class="card print-note-box" id="wineryReviewCard" style="margin-top:14px;background:var(--bg-soft);box-shadow:none;">
+          <div class="card-header" style="margin-bottom:10px;padding-bottom:8px;">
+            <h3 class="card-title" style="font-size:1rem;">Recensione della Cantina e del Vino / dei Vini Assaggiati (facoltativa)</h3>
+            <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="icon-btn" style="color:var(--primary);border-color:var(--border);" onclick="prefillWineryFromWine()">↩ Riprendi cantina e vino</button>
+              <button type="button" class="icon-btn" style="color:var(--primary);border-color:var(--border);" onclick="appendSameWineryWines()">+ Altri vini stessa cantina</button>
+            </div>
+          </div>
+          <div class="form-grid two-cols">
+            <div class="field print-hide-field" id="revWineryField">
+              <label for="revWineryName">Cantina</label>
+              <input type="text" id="revWineryName" placeholder="Es. Cantina Su Nuraghe" />
+            </div>
+            <div class="field print-hide-field" id="revLocationField">
+              <label for="revWineryLocation">Località / Provenienza della cantina</label>
+              <input type="text" id="revWineryLocation" placeholder="Es. Serdiana (Parteolla / Sud Sardegna)" />
+            </div>
+            <div class="field span-2 print-hide-field" id="revWineryProfileField">
+              <label for="revWineryProfile">Profilo / Impressioni sulla cantina</label>
+              <textarea id="revWineryProfile" style="min-height:64px;" placeholder="Es. Identità ben leggibile, attenzione alla pulizia espressiva e al legame con il territorio..."></textarea>
+            </div>
+            <div class="field span-2 print-hide-field" id="revWinesTastedField">
+              <label for="revWinesTasted">Recensione del vino / dei vini assaggiati (con nome etichetta)</label>
+              <textarea id="revWinesTasted" style="min-height:76px;" placeholder="Es. S'Elicriso — Vermentino di Sardegna DOC 2024: profumi nitidi di agrumi e ginestra, sorso fresco e sapido con chiusura ammandorlata."></textarea>
+            </div>
+            <div class="field span-2 print-hide-field" id="revSuitableForField">
+              <label for="revSuitableFor">A cosa sono adatti</label>
+              <input type="text" id="revSuitableFor" placeholder="Es. Aperitivo, crudi e piatti di mare, fregula ai frutti di mare, formaggi freschi o caprini." />
+            </div>
+          </div>
+        </div>
+
+        <div class="no-print" style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <label class="print-glossary-toggle" for="includeGlossaryPrint">
+            <input type="checkbox" id="includeGlossaryPrint" onchange="syncPrintGlossaryOption()" />
+            Includi glossario con esempi pratici in Stampa / PDF
+          </label>
+          <span class="hint">Facoltativo: spunta solo se vuoi il glossario a fine stampa/PDF.</span>
+        </div>
+
+        <div class="btn-row no-print">
+          <button class="btn" onclick="goStep(4)">← Indietro</button>
+          <button class="btn btn-accent" onclick="saveToCellar()">💾 Salva in Cantina</button>
+          <button class="btn btn-primary" onclick="printTastingSheet()">🖨️ Stampa / PDF</button>
+        </div>
+
+        <div id="printGlossarySection" class="print-glossary print-glossary-disabled"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MODALITÀ RAPIDA -->
+    <section id="view-rapida" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⚡ Degustazione Rapida</h2>
+          <span class="hint">Compilazione veloce</span>
+        </div>
+
+        <div class="form-grid two-cols">
+          <div class="field span-2">
+            <label for="qName">Nome Vino / Denominazione</label>
+            <input type="text" id="qName" placeholder="Es. Vermentino di Gallura DOCG Superiore" />
+          </div>
+          <div class="field">
+            <label for="qType">Tipologia</label>
+            <select id="qType">
+              <option value="Rosso">Rosso</option>
+              <option value="Bianco">Bianco</option>
+              <option value="Rosato">Rosato</option>
+              <option value="Spumante Metodo Classico">Spumante Metodo Classico</option>
+              <option value="Spumante Charmat">Spumante Charmat</option>
+              <option value="Passito / Dolce">Passito / Dolce</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qVintage">Annata</label>
+            <input type="text" id="qVintage" placeholder="Es. 2023" />
+          </div>
+          <div class="field">
+            <label for="qZone">Zona / Terroir</label>
+            <input type="text" id="qZone" placeholder="Es. Gallura — Monti / Berchidda" />
+          </div>
+          <div class="field">
+            <label for="qAbv">Gradazione (% Vol)</label>
+            <input type="number" step="0.1" id="qAbv" placeholder="Es. 13.5" />
+          </div>
+          <div class="field">
+            <label for="qTemp">Temperatura servizio (°C)</label>
+            <input type="number" step="0.5" id="qTemp" placeholder="Es. 10" />
+          </div>
+          <div class="field">
+            <label for="qPai">PAI (secondi)</label>
+            <input type="number" id="qPai" value="7" min="1" max="30" />
+          </div>
+          <div class="field span-2">
+            <label for="qNotes">Impressioni essenziali & Abbinamento</label>
+            <textarea id="qNotes" placeholder="Colore, profumi principali, equilibrio al sorso, piatto abbinato..."></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="transferQuickToFull()">Apri nella scheda a 6 fasi</button>
+          <button class="btn btn-primary" onclick="saveQuickToCellar()">💾 Salva in Cantina</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CONFRONTO ORIZZONTALE -->
+    <section id="view-confronto" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⚖️ Confronto tra Calici</h2>
+        </div>
+        <p class="hint">Seleziona fino a 3 schede salvate in Cantina per confrontarne annata, terroir, temperatura, bilancia e PAI.</p>
+        <div class="form-grid two-cols" id="compareSelectors"></div>
+        <div id="compareResult" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CANTINA LOCALE -->
+    <section id="view-cantina" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏛️ La Mia Cantina</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="icon-btn" style="color:var(--text);border-color:var(--border);" onclick="exportCellar()">⬇ Esporta JSON</button>
+            <label class="icon-btn" style="color:var(--text);border-color:var(--border);cursor:pointer;">
+              ⬆ Importa JSON <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-grid two-cols" style="margin-bottom:14px;">
+          <div class="field">
+            <input type="text" id="cellarFilterText" placeholder="Cerca per nome, zona, produttore..." />
+          </div>
+          <div class="field">
+            <select id="cellarFilterType">
+              <option value="">Tutte le tipologie</option>
+              <option value="Rosso">Rosso</option>
+              <option value="Bianco">Bianco</option>
+              <option value="Rosato">Rosato</option>
+              <option value="Spumante Metodo Classico">Spumante Metodo Classico</option>
+              <option value="Spumante Charmat">Spumante Charmat</option>
+              <option value="Passito / Dolce">Passito / Dolce</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="cellarList"></div>
+      </div>
+    </section>
+
+    <!-- CREDITI AUTORE CENTRATI -->
+    <footer class="app-footer">
+      <strong>Gran Sommelier</strong> — Realizzata da <strong>Piergiorgio Picciau</strong> con la consulenza e supervisione di <strong>Maria Grazia Floris</strong> - diritti riservati
+    </footer>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav no-print">
+    <button class="nav-item active" data-view="degusta">
+      <span>🍷</span>
+      <span>Degusta</span>
+    </button>
+    <button class="nav-item" data-view="rapida">
+      <span>⚡</span>
+      <span>Rapida</span>
+    </button>
+    <button class="nav-item" data-view="confronto">
+      <span>⚖️</span>
+      <span>Confronto</span>
+    </button>
+    <button class="nav-item" data-view="cantina">
+      <span>🏛️</span>
+      <span>Cantina <span class="badge" id="cellarCountBadge">0</span></span>
+    </button>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- TERM INFO MODAL -->
+  <div class="term-popover-backdrop" id="termPopoverModal" onclick="if(event.target===this)closeTermPopover()">
+    <div class="term-popover-box" role="dialog" aria-modal="true" aria-labelledby="termPopoverTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+        <h3 id="termPopoverTitle" style="margin:0;font-size:1.05rem;color:var(--primary);"></h3>
+        <button type="button" class="icon-btn" style="color:var(--text);border-color:var(--border);min-height:32px;padding:4px 9px;" onclick="closeTermPopover()">✕</button>
+      </div>
+      <div id="termPopoverBody" style="font-size:0.9rem;line-height:1.55;"></div>
+      <div id="termPopoverExample" class="hint" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);"></div>
+    </div>
+  </div>
+
+  <!-- HELP MODAL -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;color:var(--primary);">Guida didattica — Gran Sommelier</h3>
+        <button class="icon-btn" style="color:var(--text);border-color:var(--border);" onclick="closeHelp()">✕</button>
+      </div>
+      <ul style="padding-left:18px;font-size:0.9rem;line-height:1.6;">
+        <li><strong>Allenamento sensoriale (Conferma / Aggiungi / Sottrai):</strong> scegliendo un vino o terroir sardo vedi cosa aspettarti sia all'olfatto sia al gusto; nelle fasi 4 e 5 puoi confermare ciò che senti, sottrarre ciò che non avverti e aggiungere le tue sensazioni reali.</li>
+        <li><strong>Degustazione alla cieca:</strong> attiva la spunta in alto nella Fase 1 per oscurare i dati dell'etichetta durante tutto l'assaggio e svelarli a comando nella sintesi finale.</li>
+        <li><strong>100% autonoma e privata:</strong> nessun campo obbligatorio, nessuna password, nessuna AI esterna.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       ATLANTE COMPLETO VINI & TERROIR DELLA SARDEGNA
+       (ORGANIZZATO PER FAMIGLIA COMMERCIALE & TERRITORIALE)
+       ========================================================= */
+    function isCharmatActive() {
+      const t = (document.getElementById("wineType")?.value || "").toLowerCase();
+      if (t.includes("charmat") || t.includes("martinotti")) return true;
+      if (t.includes("metodo classico")) return false;
+      const combinedText = [
+        document.getElementById("wineName")?.value || "",
+        document.getElementById("wineNotes")?.value || "",
+        document.getElementById("wineZone")?.value || ""
+      ].join(" ").toLowerCase();
+      return combinedText.includes("charmat") || combinedText.includes("martinotti");
+    }
+
+    function sanitizeCrostaDiPane(text) {
+      if (!text || !isCharmatActive()) return text;
+      return String(text)
+        .replace(/\s*\(con lieve nota di crosta di pane se affinato sui lieviti\)/gi, "")
+        .replace(/\s*e crosta di pane \(nel Metodo Classico\)/gi, "")
+        .replace(/,\s*crosta di pane/gi, "")
+        .replace(/crosta di pane\s*,?\s*/gi, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
+    function applyCharmatInhibition() {
+      if (!isCharmatActive()) return;
+      if (selectedAromas.has("Crosta di pane")) {
+        selectedAromas.delete("Crosta di pane");
+        syncAromaChipButtons();
+      }
+      if (tagVerification["Crosta di pane"]) {
+        delete tagVerification["Crosta di pane"];
+      }
+      currentExpectedTags = (currentExpectedTags || []).filter(tag => tag.toLowerCase() !== "crosta di pane");
+      currentExpectationSmell = sanitizeCrostaDiPane(currentExpectationSmell);
+      currentExpectationTaste = sanitizeCrostaDiPane(currentExpectationTaste);
+      const olfNotesEl = document.getElementById("olfNotes");
+      if (olfNotesEl && olfNotesEl.value) {
+        olfNotesEl.value = sanitizeCrostaDiPane(olfNotesEl.value);
+      }
+    }
+
+    const SARDINIA_TERROIRS = [
+      // FAMIGLIA 1: VERMENTINI DI SARDEGNA (NORD, CENTRO, SUD & CAGLIARI)
+      {
+        id: "vermentino-cagliari-sud",
+        category: "Vermentini Sardi",
+        label: "Vermentino di Sardegna DOC — Cagliari, Parteolla, Trexenta & Sud Sardegna",
+        name: "Vermentino di Sardegna DOC (Area Cagliari / Sud Sardegna)",
+        type: "Bianco",
+        grape: "Vermentino",
+        zone: "Cagliari, Parteolla, Trexenta, Campidano e Sulcis (CA / SU)",
+        temp: 10.5,
+        glass: "Tulipano slanciato da bianco fresco",
+        abv: 13.5,
+        expectationSmell: "Agrumi mediterranei, fiori bianchi, ginestra, pesca bianca, mandorla fresca ed erbe di macchia costiera.",
+        expectationTaste: "Sorso fresco, sapido e solare, di bella struttura e morbidezza equilibrata, con chiusura pulita e tipica nota leggermente ammandorlata.",
+        expectedTags: ["Agrumi / Scorza d'arancia", "Fiori bianchi / Ginestra", "Pesca / Albicocca", "Sapidità marcata", "Freschezza croccante", "Chiusura ammandorlata"],
+        pairing: "Fregula ai frutti di mare, spaghetti alle arselle, pesce arrosto o al sale, bottarga di muggine, caprini sardi."
+      },
+      {
+        id: "vermentino-gallura",
+        category: "Vermentini Sardi",
+        label: "Vermentino di Gallura DOCG / Superiore / Vendemmia Tardiva (Gallura, SS)",
+        name: "Vermentino di Gallura DOCG",
+        type: "Bianco",
+        grape: "Vermentino 100%",
+        zone: "Gallura — Monti / Berchidda / Tempio Pausania / Luogosanto / Olbia (SS)",
+        temp: 11,
+        glass: "Calice ampio da bianco strutturato/evoluto",
+        abv: 13.5,
+        expectationSmell: "Fiori bianchi, agrumi, pesca gialla, rosmarino, elicriso e brezza marina (note di frutta matura e miele nelle versioni Vendemmia Tardiva).",
+        expectationTaste: "Sorso pieno, sapido e vibrante: polpa di frutta gialla, grande mineralità granitica e tipica chiusura leggermente ammandorlata.",
+        expectedTags: ["Agrumi / Scorza d'arancia", "Pesca / Albicocca", "Fiori bianchi / Ginestra", "Elicriso / Rosmarino", "Sapidità marcata", "Chiusura ammandorlata"],
+        pairing: "Zuppa gallurese, crostacei, fregula ai frutti di mare, pesce arrosto.",
+        styleVariants: [
+          { label: "Bianco Secco / Superiore", type: "Bianco", temp: 11 },
+          { label: "Vendemmia Tardiva / Passito", type: "Passito / Dolce", temp: 12 },
+          { label: "Spumante Brut", type: "Spumante Metodo Classico", temp: 8 }
+        ]
+      },
+      {
+        id: "colli-limbara",
+        category: "Vermentini Sardi",
+        label: "Colli del Limbara IGT (Alta Gallura — Monti / Berchidda, SS)",
+        name: "Colli del Limbara IGT (Vermentino / Bianchi)",
+        type: "Bianco",
+        grape: "Vermentino / Vitigni autoctoni",
+        zone: "Colli del Limbara — Alta Gallura (SS)",
+        temp: 10.5,
+        glass: "Tulipano slanciato da bianco fresco",
+        abv: 13,
+        expectationSmell: "Ginestra, mela renetta, agrumi freschi ed erbe di montagna.",
+        expectationTaste: "Bocca snella e tesa: acidità croccante, frutto bianco fresco e scia sapida pulita.",
+        expectedTags: ["Mela / Pera", "Fiori bianchi / Ginestra", "Agrumi / Scorza d'arancia", "Freschezza croccante", "Sapidità pulita"],
+        pairing: "Antipasti di mare, spaghetti alle arselle, caprino fresco sardo."
+      },
+      {
+        id: "vermentino-spumante-sardegna",
+        category: "Vermentini Sardi",
+        label: "Spumante di Vermentino Sardo — Brut / Extra Brut / Dosaggio Zero (Tutta la Sardegna — Aperitivo)",
+        name: "Spumante di Vermentino Sardo (Brut / Extra Brut / Pas Dosé)",
+        type: "Spumante Metodo Classico",
+        grape: "Vermentino 100%",
+        zone: "Sardegna (es. Alghero / Santa Maria La Palma, Gallura, Cagliari, Parteolla)",
+        temp: 8,
+        glass: "Flûte / Tulipano da spumante",
+        abv: 12,
+        expectationSmell: "Agrumi freschi (cedro, limone), fiori bianchi, ginestra, mela verde, erbe mediterranee e brezza marina (con lieve nota di crosta di pane se affinato sui lieviti).",
+        expectationTaste: "Bollicina vivace o fine, sorso fresco, asciutto e agile (dal Brut all'Extra Brut / Dosaggio Zero), sapidità costiera e chiusura pulita, ideale per aperitivo.",
+        expectedTags: ["Agrumi / Scorza d'arancia", "Fiori bianchi / Ginestra", "Mela / Pera", "Acidità vibrante", "Sapidità pulita", "Chiusura ammandorlata"],
+        pairing: "Aperitivo, crudi e fritture leggere di mare, ostriche, arselle, formaggi freschi o caprini sardi.",
+        styleVariants: [
+          { label: "Charmat Brut (fresco/aperitivo)", type: "Spumante Charmat", temp: 7.5 },
+          { label: "Metodo Classico Brut / Pas Dosé", type: "Spumante Metodo Classico", temp: 8.5 }
+        ]
+      },
+
+      // FAMIGLIA 2: CANNONAU DI SARDEGNA (REGIONALE, CAGLIARI E SOTTOZONE STORICHE)
+      {
+        id: "cannonau-sardegna-cagliari",
+        category: "Cannonau di Sardegna",
+        label: "Cannonau di Sardegna DOC — Cagliari, Parteolla, Trexenta & Campidano",
+        name: "Cannonau di Sardegna DOC (Area Cagliari / Sud Sardegna)",
+        type: "Rosso",
+        grape: "Cannonau",
+        zone: "Cagliari, Parteolla, Trexenta, Campidano (CA / SU)",
+        temp: 16.5,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 14,
+        expectationSmell: "Ciliegia matura, prugna, piccoli frutti rossi, mirto, macchia mediterranea e spezie dolci.",
+        expectationTaste: "Sorso caldo, morbido e avvolgente, frutto rosso pieno, tannino rotondo e finale sapido.",
+        expectedTags: ["Ciliegia / Marasca", "Prugna matura", "Mirto / Macchia mediterranea", "Morbidezza avvolgente", "Calore alcolico deciso", "Finale sapido"],
+        pairing: "Malloreddus alla campidanese, porcetto arrosto, agnello, pecorino stagionato.",
+        styleVariants: [
+          { label: "Rosso / Riserva", type: "Rosso", temp: 16.5 },
+          { label: "Rosato", type: "Rosato", temp: 10.5 },
+          { label: "Liquoroso Dolce / Secco", type: "Liquoroso / Ossidativo", temp: 13 }
+        ]
+      },
+      {
+        id: "nepente-oliena",
+        category: "Cannonau di Sardegna",
+        label: "Nepente di Oliena — Cannonau di Sardegna DOC (Oliena, NU)",
+        name: "Cannonau di Sardegna Nepente di Oliena DOC",
+        type: "Rosso",
+        grape: "Cannonau",
+        zone: "Nepente di Oliena — Oliena (NU), Barbagia",
+        temp: 17,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 14.5,
+        expectationSmell: "Ciliegia sotto spirito, marasca, mirto, macchia mediterranea e spezie calde.",
+        expectationTaste: "Sorso caldo e avvolgente, frutti rossi maturi al palato, tannino fitto ma rotondo, buona freschezza e chiusura sapida lunga.",
+        expectedTags: ["Ciliegia / Marasca", "Mirto / Macchia mediterranea", "Pepe nero / Spezie", "Calore alcolico deciso", "Tannino fitto", "Finale sapido"],
+        pairing: "Porcetto arrosto, agnello in umido con cardi selvatici, pecorino stagionato sardo."
+      },
+      {
+        id: "mamoiada-barbagia",
+        category: "Cannonau di Sardegna",
+        label: "Mamoiada — Cannonau di Sardegna DOC / Barbagia IGT (Mamoiada, NU)",
+        name: "Cannonau di Sardegna DOC — Mamoiada / Barbagia",
+        type: "Rosso",
+        grape: "Cannonau",
+        zone: "Mamoiada / Orgosolo — Barbagia (NU), suoli granitici d'altura",
+        temp: 16.5,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 14.5,
+        expectationSmell: "Viola, piccoli frutti rossi croccanti, erbe officinali, pepe nero e nota granitica.",
+        expectationTaste: "Bocca tesa ed elegante: ritorni di lampone e marasca, acidità vibrante, tannino fine e slancio minerale che bilancia l'alcol.",
+        expectedTags: ["Ciliegia / Marasca", "Viola / Rosa", "Pepe nero / Spezie", "Acidità vibrante", "Tannino fine", "Sapidità granitica"],
+        pairing: "Brasato al Cannonau, maccarrones de busa al ragù di cinghiale, formaggi ovini semi-stagionati."
+      },
+      {
+        id: "jerzu-ogliastra",
+        category: "Cannonau di Sardegna",
+        label: "Jerzu — Cannonau di Sardegna DOC / Ogliastra IGT (Jerzu, NU)",
+        name: "Cannonau di Sardegna Jerzu DOC",
+        type: "Rosso",
+        grape: "Cannonau",
+        zone: "Jerzu — Valle del Pardu / Ogliastra (NU)",
+        temp: 17,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 14,
+        expectationSmell: "Frutti rossi maturi, prugna, lentisco, rosmarino e brezza balsamica.",
+        expectationTaste: "Sorso pieno, morbido e solare con ritorni di prugna e macchia mediterranea, tannino disteso e chiusura sapida.",
+        expectedTags: ["Prugna matura", "Mora / Frutti di bosco", "Elicriso / Rosmarino", "Morbidezza avvolgente", "Calore mediterraneo", "Finale sapido"],
+        pairing: "Carni rosse alla brace, culurgiones con sugo ricco e pecorino grattugiato, arrosti misti."
+      },
+      {
+        id: "capo-ferrato",
+        category: "Cannonau di Sardegna",
+        label: "Capo Ferrato — Cannonau di Sardegna DOC (Costa Sud-Est / Sarrabus)",
+        name: "Cannonau di Sardegna Capo Ferrato DOC",
+        type: "Rosso",
+        grape: "Cannonau",
+        zone: "Capo Ferrato — Muravera / Castiadas / Villasimius / Sarrabus (SU)",
+        temp: 16.5,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 14,
+        expectationSmell: "Confettura di frutti di bosco, carruba, macchia costiera e salsedine.",
+        expectationTaste: "Palato caldo e rotondo, frutti scuri maturi, tannino morbido e netto richiamo salino.",
+        expectedTags: ["Mora / Frutti di bosco", "Mirto / Macchia mediterranea", "Morbidezza rotonda", "Nota salmastra / Minerale"],
+        pairing: "Agnello arrosto, stufati saporiti, tonno rosso in umido."
+      },
+
+      // FAMIGLIA 3: GRANDI ROSSI DI STRUTTURA E UVAGGI D'AUTORE (STILE TURRIGA / CRU)
+      {
+        id: "turriga-argiolas",
+        category: "Grandi Rossi & Uvaggi d'Autore (Stile Turriga)",
+        label: "Turriga — Isola dei Nuraghi IGT (Argiolas — Serdiana / Trexenta)",
+        name: "Turriga — Isola dei Nuraghi IGT (Argiolas)",
+        type: "Rosso",
+        grape: "Cannonau, Carignano, Bovale Sardo, Malvasia Nera",
+        zone: "Serdiana / Trexenta / Parteolla (SU) — Sardegna",
+        producer: "Argiolas",
+        temp: 17.5,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 14.5,
+        expectationSmell: "Amarena e mora matura, prugna, mirto, liquirizia, pepe nero, cacao, tabacco e spezie nobili da affinamento.",
+        expectationTaste: "Sorso potente, profondo e stratificato: trama tannica fitta ma setosa, calore ben integrato dalla freschezza e persistenza lunghissima.",
+        expectedTags: ["Mora / Frutti di bosco", "Prugna matura", "Mirto / Macchia mediterranea", "Pepe nero / Spezie", "Vaniglia / Boisé", "Struttura piena", "Tannino fitto"],
+        pairing: "Carni rosse arrosto o brasate, selvaggina, pecorino sardo molto stagionato, calice da meditazione."
+      },
+      {
+        id: "isola-nuraghi-gran-rosso",
+        category: "Grandi Rossi & Uvaggi d'Autore (Stile Turriga)",
+        label: "Isola dei Nuraghi IGT — Grande Rosso da Affinamento (stile Turriga)",
+        name: "Isola dei Nuraghi IGT (Rosso strutturato / Uvaggio d'autore)",
+        type: "Rosso",
+        grape: "Cannonau, Carignano, Bovale Sardo, Malvasia Nera",
+        zone: "Sardegna — Trexenta / Parteolla / Areali vocati",
+        temp: 17.5,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 14.5,
+        expectationSmell: "Amarena e mora matura, prugna, mirto, liquirizia, pepe nero, cacao, tabacco e spezie da affinamento.",
+        expectationTaste: "Sorso potente, profondo e stratificato: trama tannica fitta ma setosa, calore ben integrato dalla freschezza e persistenza lunghissima.",
+        expectedTags: ["Mora / Frutti di bosco", "Prugna matura", "Mirto / Macchia mediterranea", "Pepe nero / Spezie", "Vaniglia / Boisé", "Struttura piena", "Tannino fitto"],
+        pairing: "Carni rosse arrosto o brasate, selvaggina, pecorino sardo molto stagionato, calice da meditazione."
+      },
+      {
+        id: "carignano-sulcis",
+        category: "Grandi Rossi & Uvaggi d'Autore (Stile Turriga)",
+        label: "Carignano del Sulcis DOC / Superiore & Riserva (Sulcis, SU)",
+        name: "Carignano del Sulcis DOC",
+        type: "Rosso",
+        grape: "Carignano",
+        zone: "Sulcis — Sant'Antioco / Calasetta / Giba / Santadi / Porto Pino (SU)",
+        temp: 17,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 14,
+        expectationSmell: "Mora selvatica, mirto, liquirizia, cacao e nota salmastra costiera (viti ad alberello su sabbia).",
+        expectationTaste: "Sorso avvolgente e profondo: frutto scuro succoso, tannino vellutato, buon calore e finale sapido-marino.",
+        expectedTags: ["Mora / Frutti di bosco", "Mirto / Macchia mediterranea", "Liquirizia / Erbe officinali", "Tannino vellutato", "Calore avvolgente", "Finale salmastro"],
+        pairing: "Tonno alla carlofortina, pecorino stagionato, carne di manzo alla brace.",
+        styleVariants: [
+          { label: "Rosso / Superiore / Riserva", type: "Rosso", temp: 17 },
+          { label: "Rosato del Sulcis", type: "Rosato", temp: 10.5 },
+          { label: "Passito del Sulcis", type: "Passito / Dolce", temp: 13 }
+        ]
+      },
+      {
+        id: "mandrolisai",
+        category: "Grandi Rossi & Uvaggi d'Autore (Stile Turriga)",
+        label: "Mandrolisai DOC / Superiore (Atzara / Sorgono / Ortueri / Samugheo)",
+        name: "Mandrolisai DOC",
+        type: "Rosso",
+        grape: "Bovale Sardo (Muristellu), Cannonau, Monica",
+        zone: "Mandrolisai — Centro Sardegna (NU/OR), colline granitico-scistose",
+        temp: 16.5,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 13.5,
+        expectationSmell: "Frutti di bosco, viola, sottobosco, spezie fini ed erbe collinari.",
+        expectationTaste: "Equilibrio armonico tra freschezza del Bovale, calore del Cannonau e morbidezza del Monica; tannino ben integrato.",
+        expectedTags: ["Mora / Frutti di bosco", "Viola / Rosa", "Pepe nero / Spezie", "Equilibrio fresco-morbido", "Tannino integrato"],
+        pairing: "Salumi artigianali, paste al forno, arrosti di maiale o pecora.",
+        styleVariants: [
+          { label: "Rosso / Superiore", type: "Rosso", temp: 16.5 },
+          { label: "Rosato", type: "Rosato", temp: 10.5 }
+        ]
+      },
+      {
+        id: "terralba-bovale",
+        category: "Grandi Rossi & Uvaggi d'Autore (Stile Turriga)",
+        label: "Campidano di Terralba DOC (Bovale — Terralba / Marrubiu / Uras, OR)",
+        name: "Campidano di Terralba DOC",
+        type: "Rosso",
+        grape: "Bovale (Bovaleddu / Bovale di Spagna)",
+        zone: "Terralba — Campidano di Oristano / Medio Campidano (OR / SU)",
+        temp: 16.5,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 13.5,
+        expectationSmell: "Frutta scura matura, sottobosco, viola e spezie mediterranee.",
+        expectationTaste: "Bocca piena e vivace, con buona acidità, tannino presente e finale sapido.",
+        expectedTags: ["Mora / Frutti di bosco", "Prugna matura", "Pepe nero / Spezie", "Freschezza e struttura"],
+        pairing: "Carni arrosto, pecora in cappotto, formaggi stagionati."
+      },
+      {
+        id: "cagnulari-nordovest",
+        category: "Grandi Rossi & Uvaggi d'Autore (Stile Turriga)",
+        label: "Cagnulari — Alghero DOC / Romangia IGT (Usini / Ossi / Tissi / Alghero, SS)",
+        name: "Cagnulari (Alghero DOC / Romangia IGT)",
+        type: "Rosso",
+        grape: "Cagnulari 100%",
+        zone: "Usini, Ossi, Tissi, Ittiri, Alghero e Romangia (SS)",
+        temp: 16.5,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 14,
+        expectationSmell: "Mora e ciliegia nera croccante, pepe nero, macchia mediterranea, viola e nota balsamica.",
+        expectationTaste: "Sorso ricco, succoso e speziato, sostenuto da freschezza viva, tannino fine e finale sapido.",
+        expectedTags: ["Mora / Frutti di bosco", "Ciliegia / Marasca", "Pepe nero / Spezie", "Mirto / Macchia mediterranea", "Freschezza vibrante"],
+        pairing: "Arrosti di maiale e agnello, paste al ragù saporito, pecorino stagionato."
+      },
+
+      // FAMIGLIA 4: MALVASIE & MOSCATI DELLA SARDEGNA (CAGLIARI, BOSA, NORD & REGIONE)
+      {
+        id: "malvasia-cagliari",
+        category: "Malvasie & Moscati Sardi",
+        label: "Malvasia di Cagliari DOC (Cagliaritano, Parteolla & Campidano)",
+        name: "Malvasia di Cagliari DOC",
+        type: "Passito / Dolce",
+        grape: "Malvasia di Sardegna",
+        zone: "Cagliari, Parteolla, Campidano e Sulcis (CA / SU)",
+        temp: 12,
+        glass: "Calice piccolo da vino dolce/meditazione",
+        abv: 15,
+        expectationSmell: "Albicocca matura e disidratata, zagara, miele mediterraneo, mandorla tostata e sfumatura marina.",
+        expectationTaste: "Sorso avvolgente, caldo e vellutato (nelle versioni dolce, riserva o liquorosa; più asciutto nella versione secca), sostenuto da buona sapidità finale.",
+        expectedTags: ["Pesca / Albicocca", "Mandorla / Nocciola", "Fiori bianchi / Ginestra", "Morbidezza vellutata", "Calore persistente"],
+        pairing: "Amaretti, pardulas, gueffus, formaggi stagionati o erborinati.",
+        styleVariants: [
+          { label: "Dolce / Passito / Liquoroso", type: "Passito / Dolce", temp: 12 },
+          { label: "Secco / Evoluto", type: "Bianco", temp: 12.5 }
+        ]
+      },
+      {
+        id: "malvasia-bosa",
+        category: "Malvasie & Moscati Sardi",
+        label: "Malvasia di Bosa DOC (Planargia — Bosa / Magomadas / Modolo, OR)",
+        name: "Malvasia di Bosa DOC",
+        type: "Passito / Dolce",
+        grape: "Malvasia di Sardegna",
+        zone: "Planargia — Bosa / Magomadas / Modolo / Flussio (OR)",
+        temp: 12,
+        glass: "Calice piccolo da vino dolce/meditazione",
+        abv: 15,
+        expectationSmell: "Albicocca disidratata, mandorla tostata, miele di corbezzolo e salsedine.",
+        expectationTaste: "Sorso ricco, vellutato e complesso (dolce o secco ossidativo): frutta secca, calore avvolgente bilanciato da acidità e sapidità marina.",
+        expectedTags: ["Pesca / Albicocca", "Mandorla / Nocciola", "Nota salmastra / Minerale", "Morbidezza vellutata", "Calore persistente"],
+        pairing: "Dolci sardi alle mandorle (amaretti, gueffus), formaggi erborinati o molto stagionati.",
+        styleVariants: [
+          { label: "Dolce Naturale", type: "Passito / Dolce", temp: 12 },
+          { label: "Secco Ossidativo / Riserva", type: "Liquoroso / Ossidativo", temp: 13 }
+        ]
+      },
+      {
+        id: "moscato-cagliari",
+        category: "Malvasie & Moscati Sardi",
+        label: "Moscato di Cagliari DOC (Cagliari, Parteolla, Campidano & Sulcis)",
+        name: "Moscato di Cagliari DOC",
+        type: "Passito / Dolce",
+        grape: "Moscato Bianco",
+        zone: "Cagliari, Parteolla, Campidano e Sulcis (CA / SU)",
+        temp: 11,
+        glass: "Calice piccolo da vino dolce/meditazione",
+        abv: 15,
+        expectationSmell: "Uva moscata fresca, fiori d'arancio, salvia, pesca gialla e miele millefiori.",
+        expectationTaste: "Sorso dolce, aromatico e suadente, ravvivato da freschezza agrumata e scia sapida che evita la stucchevolezza.",
+        expectedTags: ["Fiori bianchi / Ginestra", "Pesca / Albicocca", "Agrumi / Scorza d'arancia", "Morbidezza vellutata", "Finale sapido"],
+        pairing: "Pasticceria tradizionale sarda, sebadas al miele, formaggi erborinati."
+      },
+      {
+        id: "moscato-sardegna-sorso",
+        category: "Malvasie & Moscati Sardi",
+        label: "Moscato di Sardegna DOC & Moscato di Sorso-Sennori DOC",
+        name: "Moscato di Sardegna DOC / Moscato di Sorso-Sennori DOC",
+        type: "Passito / Dolce",
+        grape: "Moscato Bianco",
+        zone: "Sardegna (Tempio / Gallura / Sorso-Sennori / Campidano)",
+        temp: 10,
+        glass: "Calice piccolo da vino dolce/meditazione",
+        abv: 14,
+        expectationSmell: "Fiori bianchi, salvia, agrumi canditi e pesca matura.",
+        expectationTaste: "Dolcezza equilibrata da freschezza e sapidità marina (anche nelle versioni spumante dolce).",
+        expectedTags: ["Fiori bianchi / Ginestra", "Pesca / Albicocca", "Agrumi / Scorza d'arancia", "Morbidezza scorrevole"],
+        pairing: "Dolci alle mandorle, frutta fresca, fine pasto.",
+        styleVariants: [
+          { label: "Passito / Dolce Tranquillo", type: "Passito / Dolce", temp: 10.5 },
+          { label: "Spumante Dolce", type: "Spumante Charmat", temp: 7.5 }
+        ]
+      },
+
+      // FAMIGLIA 5: ALTRI AUTOCTONI, DENOMINAZIONI STORICHE & BOLLICINE SARDE
+      {
+        id: "monica-sardegna",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Monica di Sardegna DOC (Cagliari / Campidano / Parteolla / Trexenta)",
+        name: "Monica di Sardegna DOC",
+        type: "Rosso",
+        grape: "Monica",
+        zone: "Cagliari, Campidano, Parteolla, Trexenta — Sardegna",
+        temp: 15.5,
+        glass: "Calice media ampiezza da rosso giovane/rosato",
+        abv: 13,
+        expectationSmell: "Ciliegia fresca, lampone, piccoli frutti rossi ed erbe aromatiche.",
+        expectationTaste: "Sorso scorrevole, morbido e fragrante: frutti rossi succosi, tannino delicato e fresca bevibilità.",
+        expectedTags: ["Ciliegia / Marasca", "Mora / Frutti di bosco", "Morbidezza scorrevole", "Tannino delicato"],
+        pairing: "Malloreddus alla campidanese, salumi, formaggi semi-stagionati, carni bianche."
+      },
+      {
+        id: "nuragus-cagliari",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Nuragus di Cagliari DOC (Cagliari / Campidano / Trexenta / Marmilla)",
+        name: "Nuragus di Cagliari DOC",
+        type: "Bianco",
+        grape: "Nuragus",
+        zone: "Cagliari, Campidano, Trexenta, Marmilla — Sud Sardegna",
+        temp: 9.5,
+        glass: "Tulipano slanciato da bianco fresco",
+        abv: 12.5,
+        expectationSmell: "Mela verde, fiori bianchi e agrumi freschi.",
+        expectationTaste: "Bocca snella, acidula e dissetante, con chiusura fresca e leggermente sapida.",
+        expectedTags: ["Mela / Pera", "Agrumi / Scorza d'arancia", "Fiori bianchi / Ginestra", "Acidità dissetante"],
+        pairing: "Crudi e fritture di mare, verdure grigliate, aperitivi estivi."
+      },
+      {
+        id: "nasco-cagliari",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Nasco di Cagliari DOC (Cagliaritano, Parteolla & Campidano)",
+        name: "Nasco di Cagliari DOC",
+        type: "Bianco",
+        grape: "Nasco",
+        zone: "Cagliaritano / Parteolla / Campidano (CA / SU)",
+        temp: 11.5,
+        glass: "Calice ampio da bianco strutturato/evoluto",
+        abv: 14,
+        expectationSmell: "Muschio, miele d'acacia, albicocca matura e spezie dolci.",
+        expectationTaste: "Sorso morbido, avvolgente e strutturato (secco o dolce), con ritorni aromatici caldi e buona sapidità finale.",
+        expectedTags: ["Pesca / Albicocca", "Pepe nero / Spezie", "Morbidezza avvolgente", "Struttura piena"],
+        pairing: "Crostacei salsati, formaggi erborinati (versione dolce), bottarga e risotti.",
+        styleVariants: [
+          { label: "Bianco Secco Strutturato", type: "Bianco", temp: 11.5 },
+          { label: "Passito / Liquoroso Dolce", type: "Passito / Dolce", temp: 12.5 }
+        ]
+      },
+      {
+        id: "giro-cagliari",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Girò di Cagliari DOC (Cagliaritano, Parteolla & Campidano)",
+        name: "Girò di Cagliari DOC",
+        type: "Passito / Dolce",
+        grape: "Girò",
+        zone: "Cagliaritano / Parteolla / Campidano (CA / SU)",
+        temp: 13,
+        glass: "Calice piccolo da vino dolce/meditazione",
+        abv: 15.5,
+        expectationSmell: "Confettura di ciliegia e amarena, rosa appassita, cacao e spezie dolci.",
+        expectationTaste: "Rosso dolce/liquoroso vellutato, caldo e avvolgente, con tannino gentile e chiusura sapida.",
+        expectedTags: ["Ciliegia / Marasca", "Viola / Rosa", "Morbidezza vellutata", "Calore persistente"],
+        pairing: "Cioccolato fondente, dolci sardi alla sapa o alle mandorle, formaggi piccanti."
+      },
+      {
+        id: "vernaccia-oristano",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Vernaccia di Oristano DOC / Valle del Tirso IGT (Oristanese, OR)",
+        name: "Vernaccia di Oristano DOC",
+        type: "Liquoroso / Ossidativo",
+        grape: "Vernaccia di Oristano",
+        zone: "Oristanese — Cabras / Baratili San Pietro / Valle del Tirso (OR)",
+        temp: 13,
+        glass: "Calice piccolo da vino dolce/meditazione",
+        abv: 15.5,
+        expectationSmell: "Fiori di mandorlo, nocciola tostata, scorza d'arancia candita e nota iodata da affinamento sotto flor (agrumi e fiori bianchi nelle versioni giovani Valle del Tirso).",
+        expectationTaste: "Sorso secco, caldo, sapido e lunghissimo, con ritorno netto di mandorla amara e salsedine.",
+        expectedTags: ["Mandorla / Nocciola", "Agrumi / Scorza d'arancia", "Nota salmastra / Minerale", "Sorso secco e caldo", "Persistenza lunghissima"],
+        pairing: "Bottarga di muggine di Cabras, anguilla arrosto, dolci alla mandorla, formaggi stagionati.",
+        styleVariants: [
+          { label: "Secco Ossidativo / Superiore / Riserva", type: "Liquoroso / Ossidativo", temp: 13 },
+          { label: "Liquoroso Dolce", type: "Passito / Dolce", temp: 12 },
+          { label: "Bianco Giovane (Valle del Tirso IGT)", type: "Bianco", temp: 10.5 }
+        ]
+      },
+      {
+        id: "nieddera-valle-tirso",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Nieddera — Valle del Tirso IGT / Tharros IGT (Cabras / Oristanese, OR)",
+        name: "Nieddera (Valle del Tirso IGT / Tharros IGT)",
+        type: "Rosso",
+        grape: "Nieddera",
+        zone: "Cabras, Penisola del Sinis e Valle del Tirso (OR)",
+        temp: 16,
+        glass: "Calice ampio da rosso strutturato",
+        abv: 13.5,
+        expectationSmell: "Mora selvatica, ciliegia, viola, macchia costiera, pepe e nota salmastra degli stagni del Sinis.",
+        expectationTaste: "Sorso avvolgente ma vibrante, con buona freschezza, tannino morbido e netta sapidità marina.",
+        expectedTags: ["Mora / Frutti di bosco", "Ciliegia / Marasca", "Viola / Rosa", "Nota salmastra / Minerale"],
+        pairing: "Muggine arrosto, pasta alla bottarga e arselle (versione rosata), carni arrosto e formaggi oristanesi (versione rossa).",
+        styleVariants: [
+          { label: "Rosso", type: "Rosso", temp: 16 },
+          { label: "Rosato", type: "Rosato", temp: 10.5 }
+        ]
+      },
+      {
+        id: "semidano-mogoro",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Sardegna Semidano DOC / Sottozona Mogoro (Mogoro / Alta Marmilla, OR)",
+        name: "Sardegna Semidano DOC — Mogoro",
+        type: "Bianco",
+        grape: "Semidano",
+        zone: "Mogoro — Marmilla / Campidano (OR)",
+        temp: 10.5,
+        glass: "Tulipano slanciato da bianco fresco",
+        abv: 13,
+        expectationSmell: "Fiori di campo, pera matura, agrumi delicati e mandorla fresca.",
+        expectationTaste: "Palato morbido ma vivo, buona sapidità, frutto bianco delicato e finale piacevolmente ammandorlato.",
+        expectedTags: ["Mela / Pera", "Fiori bianchi / Ginestra", "Mandorla / Nocciola", "Equilibrio morbido-sapido"],
+        pairing: "Fregula con zucchine e zafferano, pesci al forno, formaggi vaccini dolci.",
+        styleVariants: [
+          { label: "Bianco Secco / Superiore", type: "Bianco", temp: 10.5 },
+          { label: "Passito / Spumante", type: "Passito / Dolce", temp: 11 }
+        ]
+      },
+      {
+        id: "alghero-doc",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Alghero DOC (Torbato, Vermentino, Cagnulari — Alghero / Nurra, SS)",
+        name: "Alghero DOC (Torbato / Vermentino / Cagnulari)",
+        type: "Bianco",
+        grape: "Torbato / Vermentino / Cagnulari",
+        zone: "Alghero, Olmedo, Usini, Ossi, Tissi, Ittiri e Nurra (SS)",
+        temp: 10,
+        glass: "Tulipano slanciato da bianco fresco",
+        abv: 13,
+        expectationSmell: "Fiori bianchi, agrumi e brezza marina (Torbato/Vermentino); pepe nero, mora e macchia mediterranea (Cagnulari Rosso).",
+        expectationTaste: "Sorso sapido e vibrante con bella tensione fresco-minerale nei bianchi/spumanti; frutto scuro speziato e fresco nel rosso.",
+        expectedTags: ["Fiori bianchi / Ginestra", "Agrumi / Scorza d'arancia", "Nota salmastra / Minerale", "Pepe nero / Spezie"],
+        pairing: "Aragosta alla catalana e piatti di pesce algheresi (bianchi/spumanti); arrosti e formaggi saporiti (Cagnulari).",
+        styleVariants: [
+          { label: "Bianco (Torbato / Vermentino)", type: "Bianco", temp: 10 },
+          { label: "Spumante (Torbato Brut)", type: "Spumante Metodo Classico", temp: 8 },
+          { label: "Rosso (Cagnulari / Uvaggi)", type: "Rosso", temp: 16.5 },
+          { label: "Rosato", type: "Rosato", temp: 10.5 }
+        ]
+      },
+      {
+        id: "cagliari-doc",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Cagliari DOC (Vermentino, Nuragus, Monica, Cannonau — Area Metropolitana CA)",
+        name: "Cagliari DOC",
+        type: "Bianco",
+        grape: "Vermentino / Nuragus / Monica / Cannonau",
+        zone: "Cagliari, Quartu, Sinnai, Serdiana, Dolianova, Parteolla e Campidano (CA / SU)",
+        temp: 10.5,
+        glass: "Tulipano slanciato da bianco fresco",
+        abv: 13,
+        expectationSmell: "Agrumi, fiori bianchi e macchia costiera nei bianchi; ciliegia, prugna ed erbe mediterranee nei rossi.",
+        expectationTaste: "Sorso equilibrato, sapido e solare nei bianchi; morbido, fragrante e territoriale nei rossi.",
+        expectedTags: ["Agrumi / Scorza d'arancia", "Fiori bianchi / Ginestra", "Ciliegia / Marasca", "Sapidità marcata"],
+        pairing: "Fregula ai frutti di mare, bottarga e pesce arrosto (bianchi); malloreddus alla campidanese e pecorino (rossi).",
+        styleVariants: [
+          { label: "Bianco (Vermentino / Nuragus)", type: "Bianco", temp: 10.5 },
+          { label: "Rosso (Monica / Cannonau)", type: "Rosso", temp: 16 }
+        ]
+      },
+      {
+        id: "arborea-doc",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Arborea DOC (Sangiovese & Trebbiano — Arborea / Terralbese, OR)",
+        name: "Arborea DOC",
+        type: "Rosso",
+        grape: "Sangiovese / Trebbiano",
+        zone: "Arborea, Terralba e Marrubiu — Campidano di Oristano (OR)",
+        temp: 15.5,
+        glass: "Calice media ampiezza da rosso giovane/rosato",
+        abv: 12.5,
+        expectationSmell: "Ciliegia, viola e sottobosco nel Sangiovese; fiori bianchi e mela fresca nel Trebbiano.",
+        expectationTaste: "Beva agile, fresca e sapida, di equilibrata morbidezza.",
+        expectedTags: ["Ciliegia / Marasca", "Viola / Rosa", "Mela / Pera", "Freschezza croccante"],
+        pairing: "Primi piatti della cucina campidanese, carni bianche, pesce e formaggi semi-stagionati.",
+        styleVariants: [
+          { label: "Rosso / Rosato (Sangiovese)", type: "Rosso", temp: 15.5 },
+          { label: "Bianco (Trebbiano)", type: "Bianco", temp: 10 }
+        ]
+      },
+      {
+        id: "rosato-sardegna",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Vini Rosati di Sardegna (Cannonau / Carignano / Monica / Nieddera Rosato)",
+        name: "Vino Rosato di Sardegna DOC / IGT",
+        type: "Rosato",
+        grape: "Cannonau / Carignano / Monica / Nieddera",
+        zone: "Sardegna — Cagliari, Sulcis, Oristanese, Gallura, Ogliastra",
+        temp: 10.5,
+        glass: "Calice media ampiezza da rosso giovane/rosato",
+        abv: 12.5,
+        expectationSmell: "Melagrana, fragolina di bosco, rosa canina, agrumi e macchia costiera.",
+        expectationTaste: "Sorso fresco, sapido e agile, con piacevole ritorno di piccoli frutti rossi.",
+        expectedTags: ["Ciliegia / Marasca", "Viola / Rosa", "Agrumi / Scorza d'arancia", "Freschezza croccante", "Sapidità pulita"],
+        pairing: "Zuppe di pesce, antipasti di mare e terra, salumi delicati, pizza gourmet."
+      },
+      {
+        id: "spumante-sardegna",
+        category: "Altri Autoctoni, Storici & Bollicine Sarde",
+        label: "Spumanti Sardi Metodo Classico & Charmat (Vermentino / Torbato / Autoctoni)",
+        name: "Spumante di Sardegna Metodo Classico / Charmat",
+        type: "Spumante Metodo Classico",
+        grape: "Vermentino / Torbato / Vitigni sardi",
+        zone: "Sardegna — Serdiana / Parteolla / Alghero / Gallura",
+        temp: 8,
+        glass: "Flûte / Tulipano da spumante",
+        abv: 12.5,
+        expectationSmell: "Agrumi, fiori bianchi, mela verde, erbe mediterranee e crosta di pane (nel Metodo Classico).",
+        expectationTaste: "Effervescenza fine, spiccata freschezza, sapidità marina e finale asciutto e pulito.",
+        expectedTags: ["Agrumi / Scorza d'arancia", "Mela / Pera", "Fiori bianchi / Ginestra", "Acidità vibrante", "Sapidità pulita"],
+        pairing: "Crudi di mare, ostriche, fritture leggere, aperitivo.",
+        styleVariants: [
+          { label: "Metodo Classico", type: "Spumante Metodo Classico", temp: 8.5 },
+          { label: "Charmat", type: "Spumante Charmat", temp: 7.5 }
+        ]
+      }
+    ];
+
+    /* Catalogo rapido etichette precaricate */
+    const WINE_DB = [
+      {
+        name: "Tiscali — Cannonau di Sardegna Nepente di Oliena DOC",
+        type: "Rosso",
+        vintage: "2021",
+        grape: "Cannonau",
+        zone: "Nepente di Oliena — Oliena (NU), Sardegna",
+        producer: "Az. Agr. Fratelli Puddu",
+        abv: 14,
+        temp: 17,
+        glass: "Calice ampio da rosso strutturato",
+        notes: "750 ml · Sottozona storica Nepente di Oliena",
+        expectationSmell: SARDINIA_TERROIRS.find(x => x.id === "nepente-oliena").expectationSmell,
+        expectationTaste: SARDINIA_TERROIRS.find(x => x.id === "nepente-oliena").expectationTaste,
+        expectedTags: SARDINIA_TERROIRS.find(x => x.id === "nepente-oliena").expectedTags
+      },
+      ...SARDINIA_TERROIRS.map(t => ({
+        name: t.name,
+        type: t.type,
+        vintage: "",
+        grape: t.grape,
+        zone: t.zone,
+        producer: t.producer || "",
+        abv: t.abv,
+        temp: t.temp,
+        glass: t.glass,
+        notes: t.pairing,
+        expectationSmell: t.expectationSmell,
+        expectationTaste: t.expectationTaste,
+        expectedTags: t.expectedTags,
+        styleVariants: t.styleVariants || []
+      }))
+    ];
+
+    const AROMA_LIST = [
+      "Ciliegia / Marasca", "Mora / Frutti di bosco", "Prugna matura",
+      "Agrumi / Scorza d'arancia", "Pesca / Albicocca", "Mela / Pera",
+      "Fiori bianchi / Ginestra", "Viola / Rosa", "Mirto / Macchia mediterranea",
+      "Elicriso / Rosmarino", "Pepe nero / Spezie", "Liquirizia / Erbe officinali",
+      "Vaniglia / Boisé", "Mandorla / Nocciola", "Nota salmastra / Minerale"
+    ];
+
+    const TASTE_DIMENSIONS = [
+      { id: "sweetness", label: "Morbidezza / Dolcezza", group: "soft", default: 3 },
+      { id: "alcohol", label: "Calore alcolico", group: "soft", default: 3 },
+      { id: "acidity", label: "Freschezza (acidità)", group: "hard", default: 3 },
+      { id: "tannin", label: "Tannicità (se rosso)", group: "hard", default: 3 },
+      { id: "sapidity", label: "Sapidità / Mineralità", group: "hard", default: 3 }
+    ];
+
+    let currentStep = 0;
+    let selectedAromas = new Set();
+    let tasteValues = {};
+    let currentExpectationSmell = "";
+    let currentExpectationTaste = "";
+    let currentExpectedTags = [];
+    let currentStyleVariants = [];
+    let activeAtlasFilter = "all";
+    let tagVerification = {}; // { tagName: "confirmed" | "removed" | undefined }
+    let isBlindMode = false;
+    let blindRevealedInSummary = false;
+    let cellar = JSON.parse(localStorage.getItem("gran_sommelier_cellar_v4") || localStorage.getItem("gran_sommelier_cellar_v4") || "[]");
+
+    /* =========================================================
+       OROLOGIO LIVE (GIORNO, DATA, ORA)
+       ========================================================= */
+    function formatItalianDateTime(dateObj) {
+      const days = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+      const dayName = days[dateObj.getDay()];
+      const dd = String(dateObj.getDate()).padStart(2, "0");
+      const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const yyyy = dateObj.getFullYear();
+      const hh = String(dateObj.getHours()).padStart(2, "0");
+      const min = String(dateObj.getMinutes()).padStart(2, "0");
+      return `${dayName} ${dd}/${mm}/${yyyy} — ${hh}:${min}`;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const formatted = formatItalianDateTime(now);
+      document.getElementById("liveClock").textContent = formatted;
+      document.getElementById("printDateInfo").textContent = formatted;
+    }
+
+    /* =========================================================
+       INIZIALIZZAZIONE UI
+       ========================================================= */
+    function init() {
+      updateClock();
+      setInterval(updateClock, 15000);
+      document.getElementById("tastingDateTime").value = formatItalianDateTime(new Date());
+
+      // Popola Atlante Sardegna raggruppato per famiglia con filtro rapido
+      const atlasSelect = document.getElementById("sardiniaAtlas");
+      populateAtlasSelect("all");
+
+      document.getElementById("atlasFilterPills").addEventListener("click", (e) => {
+        if (!e.target.classList.contains("f-pill")) return;
+        document.querySelectorAll("#atlasFilterPills .f-pill").forEach(b => b.classList.remove("active"));
+        e.target.classList.add("active");
+        activeAtlasFilter = e.target.dataset.filter;
+        populateAtlasSelect(activeAtlasFilter);
+        if (document.getElementById("quickSearch").value.trim()) {
+          document.getElementById("quickSearch").dispatchEvent(new Event("input"));
+        }
+      });
+
+      atlasSelect.addEventListener("change", () => {
+        const found = SARDINIA_TERROIRS.find(x => x.id === atlasSelect.value);
+        if (found) applyWineTemplate(found);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-box")) {
+          document.getElementById("searchResults").classList.remove("open");
+        }
+      });
+
+      // Ricerca rapida
+      const searchInput = document.getElementById("quickSearch");
+      searchInput.addEventListener("focus", () => {
+        setTimeout(() => searchInput.scrollIntoView({ behavior: "smooth", block: "center" }), 220);
+      });
+      const resultsBox = document.getElementById("searchResults");
+
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) {
+          resultsBox.classList.remove("open");
+          return;
+        }
+        const combined = [
+          ...cellar.map(c => ({
+            name: c.name,
+            type: c.type,
+            vintage: c.vintage,
+            grape: c.grape,
+            zone: c.zone,
+            producer: c.producer,
+            abv: c.abv,
+            temp: c.tempTarget || 16,
+            glass: c.glassType || "Calice ampio da rosso strutturato",
+            notes: c.notes,
+            expectationSmell: c.expectationSmell || "",
+            expectationTaste: c.expectationTaste || "",
+            expectedTags: c.expectedTags || [],
+            fromCellar: true
+          })),
+          ...WINE_DB
+        ];
+
+        const matches = combined.filter(w =>
+          matchesAtlasFilter(w.type, activeAtlasFilter) && (
+            (w.name && w.name.toLowerCase().includes(q)) ||
+            (w.zone && w.zone.toLowerCase().includes(q)) ||
+            (w.grape && w.grape.toLowerCase().includes(q)) ||
+            (w.producer && w.producer.toLowerCase().includes(q)) ||
+            (w.notes && w.notes.toLowerCase().includes(q))
+          )
+        ).slice(0, 15);
+
+        if (!matches.length) {
+          resultsBox.classList.remove("open");
+          return;
+        }
+
+        resultsBox.innerHTML = "";
+        matches.forEach(item => {
+          const div = document.createElement("div");
+          div.className = "search-item";
+          div.innerHTML = `<strong>${escapeHtml(item.name)} ${item.fromCellar ? "★" : ""}</strong>
+            <span>${escapeHtml(item.type)} · ${escapeHtml(item.zone || "")}</span>`;
+          div.onclick = () => {
+            applyWineTemplate(item);
+            resultsBox.classList.remove("open");
+            searchInput.value = item.name;
+          };
+          resultsBox.appendChild(div);
+        });
+        resultsBox.classList.add("open");
+      });
+
+      // Aromi
+      const chipsContainer = document.getElementById("aromaChips");
+      AROMA_LIST.forEach(aroma => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.dataset.aroma = aroma;
+        btn.textContent = aroma;
+        btn.onclick = () => {
+          if (selectedAromas.has(aroma)) {
+            selectedAromas.delete(aroma);
+            btn.classList.remove("selected");
+          } else {
+            selectedAromas.add(aroma);
+            btn.classList.add("selected");
+          }
+        };
+        chipsContainer.appendChild(btn);
+      });
+
+      // Scale gustative
+      const scalesContainer = document.getElementById("tasteScales");
+      TASTE_DIMENSIONS.forEach(dim => {
+        tasteValues[dim.id] = dim.default;
+        const wrap = document.createElement("div");
+        wrap.className = "scale-group";
+        wrap.innerHTML = `
+          <div class="scale-header">
+            <div class="label-with-info"><label>${dim.label}</label><button type="button" class="info-i-btn" title="Info su ${escapeHtml(dim.label)}" onclick="openTermPopover('${dim.id}')">i</button></div>
+            <span class="hint" id="val-${dim.id}">${dim.default}/5</span>
+          </div>
+          <div class="scale-buttons" data-dim="${dim.id}">
+            ${[1,2,3,4,5].map(n => `<button type="button" class="scale-btn ${n === dim.default ? "selected" : ""}" data-n="${n}">${n}</button>`).join("")}
+          </div>
+        `;
+        scalesContainer.appendChild(wrap);
+      });
+
+      scalesContainer.addEventListener("click", (e) => {
+        if (!e.target.classList.contains("scale-btn")) return;
+        const group = e.target.parentElement;
+        const dim = group.dataset.dim;
+        const val = Number(e.target.dataset.n);
+        tasteValues[dim] = val;
+        group.querySelectorAll(".scale-btn").forEach(b => b.classList.toggle("selected", Number(b.dataset.n) === val));
+        document.getElementById(`val-${dim}`).textContent = `${val}/5`;
+        updateBalance();
+      });
+
+      // Tipologia -> temperatura base e tannino
+      document.getElementById("wineType").addEventListener("change", () => {
+        const t = document.getElementById("wineType").value;
+        const defaults = {
+          "Rosso": { temp: 16.5, glass: "Calice ampio da rosso strutturato", tannin: 3 },
+          "Bianco": { temp: 10.5, glass: "Tulipano slanciato da bianco fresco", tannin: 1 },
+          "Rosato": { temp: 11, glass: "Calice media ampiezza da rosso giovane/rosato", tannin: 1 },
+          "Spumante Metodo Classico": { temp: 8, glass: "Flûte / Tulipano da spumante", tannin: 1 },
+          "Spumante Charmat": { temp: 7, glass: "Flûte / Tulipano da spumante", tannin: 1 },
+          "Passito / Dolce": { temp: 12, glass: "Calice piccolo da vino dolce/meditazione", tannin: 1 },
+          "Liquoroso / Ossidativo": { temp: 13, glass: "Calice piccolo da vino dolce/meditazione", tannin: 1 }
+        };
+        const cfg = defaults[t] || defaults["Rosso"];
+        document.getElementById("tempTarget").value = cfg.temp;
+        document.getElementById("glassType").value = cfg.glass;
+        const effSel = document.getElementById("visEffervescence");
+        if (effSel) {
+          effSel.value = t.toLowerCase().includes("spumante")
+            ? "Perlage fine e persistente"
+            : "Assente (vino fermo)";
+        }
+        setTasteDimension("tannin", cfg.tannin);
+        applyCharmatInhibition();
+        renderExpectationCard();
+        renderDidacticVerificationBoxes();
+        updateTempFeedback();
+        syncPrintGlossaryOption();
+      });
+
+      ["wineName", "wineNotes"].forEach(id => {
+        document.getElementById(id).addEventListener("input", () => {
+          if (isCharmatActive()) {
+            applyCharmatInhibition();
+            renderExpectationCard();
+            renderDidacticVerificationBoxes();
+          }
+        });
+      });
+
+      document.getElementById("tempActual").addEventListener("input", updateTempFeedback);
+      document.getElementById("tempTarget").addEventListener("input", updateTempFeedback);
+
+      // Stepper
+      document.getElementById("stepper").addEventListener("click", (e) => {
+        if (e.target.classList.contains("step-pill")) {
+          goStep(Number(e.target.dataset.step));
+        }
+      });
+
+      // Bottom nav
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchView(btn.dataset.view);
+        });
+      });
+
+      // Blind mode
+      document.getElementById("blindToggle").addEventListener("change", (e) => {
+        setBlindMode(e.target.checked);
+      });
+
+      // Theme toggle
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const html = document.documentElement;
+        const isDark = html.getAttribute("data-theme") === "dark";
+        html.setAttribute("data-theme", isDark ? "light" : "dark");
+        document.getElementById("themeBtn").textContent = isDark ? "🌙" : "☀️";
+      });
+
+      // New tasting
+      document.getElementById("newBtn").addEventListener("click", resetForm);
+
+      // Help modal & Esc keyboard shortcut
+      document.getElementById("helpBtn").addEventListener("click", () => {
+        document.getElementById("helpModal").classList.add("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeTermPopover();
+          closeHelp();
+        }
+      });
+
+      // Cellar filters & import
+      document.getElementById("cellarFilterText").addEventListener("input", renderCellar);
+      document.getElementById("cellarFilterType").addEventListener("change", renderCellar);
+      document.getElementById("importJsonInput").addEventListener("change", importCellar);
+
+      updateBalance();
+      updateTempFeedback();
+      renderCellar();
+    }
+
+    function matchesAtlasFilter(itemType, filter) {
+      if (!filter || filter === "all") return true;
+      const t = (itemType || "").toLowerCase();
+      if (filter === "Rosso") return t === "rosso";
+      if (filter === "Bianco") return t === "bianco";
+      if (filter === "Rosato") return t === "rosato";
+      if (filter === "Spumante") return t.includes("spumante");
+      if (filter === "Dolce") return t.includes("passito") || t.includes("dolce") || t.includes("liquoroso") || t.includes("ossidativo");
+      return true;
+    }
+
+    function populateAtlasSelect(filter) {
+      const atlasSelect = document.getElementById("sardiniaAtlas");
+      const prevVal = atlasSelect.value;
+      atlasSelect.innerHTML = '<option value="">— Seleziona denominazione o terroir sardo (facoltativo) —</option>';
+      const groups = {};
+      SARDINIA_TERROIRS.filter(item => matchesAtlasFilter(item.type, filter)).forEach(item => {
+        const cat = item.category || "Vini della Sardegna";
+        if (!groups[cat]) {
+          const og = document.createElement("optgroup");
+          og.label = cat;
+          groups[cat] = og;
+          atlasSelect.appendChild(og);
+        }
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = item.label;
+        groups[cat].appendChild(opt);
+      });
+      if (prevVal) atlasSelect.value = prevVal;
+    }
+
+    function showToast(message) {
+      const el = document.getElementById("toastMsg");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function setBlindMode(active) {
+      isBlindMode = active;
+      blindRevealedInSummary = false;
+      document.getElementById("blindToggle").checked = active;
+      document.getElementById("identityFields").classList.toggle("blind-hidden", active);
+      document.getElementById("expectationContainer").classList.toggle("blind-hidden", active);
+      document.getElementById("blindBannerStep1").style.display = active ? "flex" : "none";
+      if (currentStep === 5) renderFinalSummary();
+    }
+
+    function toggleBlindInSummary() {
+      blindRevealedInSummary = !blindRevealedInSummary;
+      renderFinalSummary();
+    }
+
+    function setTasteDimension(dim, val) {
+      tasteValues[dim] = val;
+      const group = document.querySelector(`.scale-buttons[data-dim="${dim}"]`);
+      if (group) {
+        group.querySelectorAll(".scale-btn").forEach(b => b.classList.toggle("selected", Number(b.dataset.n) === val));
+      }
+      const lbl = document.getElementById(`val-${dim}`);
+      if (lbl) lbl.textContent = `${val}/5`;
+      updateBalance();
+    }
+
+    function applyWineTemplate(item) {
+      if (item.name) document.getElementById("wineName").value = item.name;
+      if (item.type) document.getElementById("wineType").value = item.type;
+      if (item.vintage !== undefined) document.getElementById("wineVintage").value = item.vintage;
+      if (item.grape) document.getElementById("wineGrape").value = item.grape;
+      if (item.zone) document.getElementById("wineZone").value = item.zone;
+      if (item.producer !== undefined) document.getElementById("wineProducer").value = item.producer;
+      if (item.abv) document.getElementById("wineAbv").value = item.abv;
+      if (item.notes) document.getElementById("wineNotes").value = item.notes;
+      if (item.temp) document.getElementById("tempTarget").value = item.temp;
+      if (item.glass) document.getElementById("glassType").value = item.glass;
+
+      setTasteDimension("tannin", item.type === "Rosso" ? 3 : 1);
+      const effSelApply = document.getElementById("visEffervescence");
+      if (effSelApply && item.type) {
+        effSelApply.value = item.type.toLowerCase().includes("spumante")
+          ? "Perlage fine e persistente"
+          : "Assente (vino fermo)";
+      }
+
+      currentExpectationSmell = item.expectationSmell || item.expectation || "";
+      currentExpectationTaste = item.expectationTaste || "";
+      currentExpectedTags = Array.isArray(item.expectedTags) ? [...item.expectedTags] : [];
+      currentStyleVariants = Array.isArray(item.styleVariants) ? [...item.styleVariants] : [];
+      tagVerification = {};
+      const glChk = document.getElementById("includeGlossaryPrint");
+      if (glChk) glChk.checked = false;
+      syncPrintGlossaryOption();
+
+      applyCharmatInhibition();
+      renderExpectationCard();
+      renderDidacticVerificationBoxes();
+      updateTempFeedback();
+    }
+
+    function renderExpectationCard() {
+      const box = document.getElementById("expectationContainer");
+      if (!currentExpectationSmell && !currentExpectationTaste) {
+        box.innerHTML = "";
+        return;
+      }
+      const variantsHtml = currentStyleVariants.length ? `
+        <div class="variant-bar">
+          <span style="font-size:0.78rem;font-weight:700;color:var(--primary);">Stile nel calice:</span>
+          ${currentStyleVariants.map((v, idx) => `<button type="button" class="v-btn ${idx === 0 ? "active" : ""}" data-vidx="${idx}">${escapeHtml(v.label)}</button>`).join("")}
+        </div>
+      ` : "";
+
+      box.innerHTML = `<div class="expectation-box">
+        <strong class="box-title">Cosa aspettarsi nel calice (Profilo olfattivo e gustativo)</strong>
+        ${currentExpectationSmell ? `<div class="exp-row"><strong>Olfatto atteso:</strong> ${escapeHtml(currentExpectationSmell)}</div>` : ""}
+        ${currentExpectationTaste ? `<div class="exp-row"><strong>Gusto e palato attesi:</strong> ${escapeHtml(currentExpectationTaste)}</div>` : ""}
+        ${variantsHtml}
+        <div class="hint" style="margin-top:6px;">Nelle fasi 4 e 5 potrai confermare ciò che senti davvero, aggiungere sfumature o sottrarre ciò che non percepisci.</div>
+      </div>`;
+      box.classList.toggle("blind-hidden", isBlindMode);
+
+      box.querySelectorAll(".v-btn").forEach(btn => {
+        btn.onclick = () => {
+          const v = currentStyleVariants[Number(btn.dataset.vidx)];
+          if (!v) return;
+          box.querySelectorAll(".v-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("wineType").value = v.type;
+          document.getElementById("wineType").dispatchEvent(new Event("change"));
+          if (v.temp) {
+            document.getElementById("tempTarget").value = v.temp;
+            updateTempFeedback();
+          }
+          showToast(`Stile impostato: ${v.label}`);
+        };
+      });
+    }
+
+    function renderDidacticVerificationBoxes() {
+      const olfBox = document.getElementById("didacticOlfContainer");
+      const gusBox = document.getElementById("didacticGusContainer");
+
+      const hasAnyGuide = currentExpectedTags.length || currentExpectationSmell || currentExpectationTaste;
+      if (!hasAnyGuide || (isBlindMode && !blindRevealedInSummary)) {
+        olfBox.innerHTML = "";
+        gusBox.innerHTML = "";
+        return;
+      }
+
+      const chipsHtml = currentExpectedTags.length ? `
+          <div class="didactic-chips">
+            ${currentExpectedTags.map(tag => {
+              const state = tagVerification[tag];
+              let icon = "•";
+              let cls = "d-chip";
+              if (state === "confirmed") { icon = "✓"; cls += " confirmed"; }
+              if (state === "removed") { icon = "✕"; cls += " removed"; }
+              return `<button type="button" class="${cls}" data-dtag="${escapeHtml(tag)}">${icon} ${escapeHtml(tag)}</button>`;
+            }).join("")}
+          </div>
+      ` : "";
+
+      const buildHtml = (guideLabel, guideText, title, subtitle) => `
+        ${guideText ? `
+          <div class="expectation-box" style="margin-top:0;margin-bottom:12px;">
+            <strong class="box-title">Guida didattica all'assaggio — ${guideLabel}</strong>
+            <div class="exp-row">${escapeHtml(guideText)}</div>
+          </div>
+        ` : ""}
+        ${currentExpectedTags.length ? `
+          <div class="didactic-box">
+            <div class="didactic-title">${title}</div>
+            <div class="hint">${subtitle}</div>
+            ${chipsHtml}
+          </div>
+        ` : ""}
+      `;
+
+      olfBox.innerHTML = buildHtml(
+        "Olfatto atteso nel calice",
+        currentExpectationSmell,
+        "Confronto didattico con l'ipotesi di partenza",
+        "Tocca una volta per confermare (✓) ciò che senti nel calice, due volte per sottrarlo (✕) se non lo avverti:"
+      );
+      gusBox.innerHTML = buildHtml(
+        "Gusto e palato attesi",
+        currentExpectationTaste,
+        "Verifica sapori e sensazioni gustative attese",
+        "Conferma (✓) o sottrai (✕) le sensazioni previste al palato, poi regola i livelli da 1 a 5 qui sotto:"
+      );
+
+      [olfBox, gusBox].forEach(container => {
+        container.querySelectorAll(".d-chip").forEach(btn => {
+          btn.onclick = () => {
+            const tag = btn.dataset.dtag;
+            const cur = tagVerification[tag];
+            if (!cur) {
+              tagVerification[tag] = "confirmed";
+              if (AROMA_LIST.includes(tag)) {
+                selectedAromas.add(tag);
+                syncAromaChipButtons();
+              }
+            } else if (cur === "confirmed") {
+              tagVerification[tag] = "removed";
+              if (AROMA_LIST.includes(tag)) {
+                selectedAromas.delete(tag);
+                syncAromaChipButtons();
+              }
+            } else {
+              delete tagVerification[tag];
+            }
+            renderDidacticVerificationBoxes();
+          };
+        });
+      });
+    }
+
+    function syncAromaChipButtons() {
+      document.querySelectorAll("#aromaChips .chip").forEach(c => {
+        c.classList.toggle("selected", selectedAromas.has(c.dataset.aroma));
+      });
+    }
+
+    function goStep(stepIndex) {
+      currentStep = stepIndex;
+      document.querySelectorAll(".step-panel").forEach(p => {
+        p.style.display = Number(p.dataset.step) === stepIndex ? "block" : "none";
+      });
+      document.querySelectorAll(".step-pill").forEach(p => {
+        p.classList.toggle("active", Number(p.dataset.step) === stepIndex);
+      });
+      if (stepIndex === 3 || stepIndex === 4) {
+        renderDidacticVerificationBoxes();
+      }
+      if (stepIndex === 5) {
+        renderFinalSummary();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${viewName}`).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
+      if (viewName === "cantina") renderCellar();
+      if (viewName === "confronto") renderCompareSelectors();
+    }
+
+    function updateTempFeedback() {
+      const actual = parseFloat(document.getElementById("tempActual").value);
+      const target = parseFloat(document.getElementById("tempTarget").value) || 16;
+      const box = document.getElementById("tempFeedback");
+      if (isNaN(actual)) {
+        box.innerHTML = `<span class="status-pill status-ok">Riferimento servizio: circa ${target} °C</span>`;
+        return;
+      }
+      const diff = actual - target;
+      if (Math.abs(diff) <= 1.5) {
+        box.innerHTML = `<span class="status-pill status-ok">✓ Temperatura ottimale (${actual} °C rispetto a ${target} °C)</span>`;
+      } else if (diff < -1.5) {
+        box.innerHTML = `<span class="status-pill status-warn">❄ Vino troppo freddo (${actual} °C): i profumi possono risultare chiusi e i tannini più ruvidi.</span>`;
+      } else {
+        box.innerHTML = `<span class="status-pill status-bad">🔥 Vino troppo caldo (${actual} °C): l'alcol tende a prevalere sulla freschezza.</span>`;
+      }
+    }
+
+    function computeBalance() {
+      const soft = (tasteValues.sweetness + tasteValues.alcohol) / 2;
+      const isRed = document.getElementById("wineType").value === "Rosso";
+      const hard = isRed
+        ? (tasteValues.acidity + tasteValues.tannin + tasteValues.sapidity) / 3
+        : (tasteValues.acidity + tasteValues.sapidity) / 2;
+      const delta = soft - hard;
+      const pct = Math.max(5, Math.min(95, 50 + delta * 14));
+      let label = "Sorso equilibrato tra durezze e morbidezze";
+      if (delta > 0.8) label = "Prevalenza delle morbidezze (calore / rotondità)";
+      if (delta < -0.8) label = "Prevalenza delle durezze (freschezza / sapidità / tannino)";
+      return { soft, hard, delta, pct, label };
+    }
+
+    function updateBalance() {
+      const b = computeBalance();
+      document.getElementById("balanceMarker").style.left = `${b.pct}%`;
+      document.getElementById("balanceText").textContent = b.label;
+    }
+
+    function computeExpectationAlignment() {
+      const totalExpected = currentExpectedTags.length;
+      const confirmedList = currentExpectedTags.filter(t => tagVerification[t] === "confirmed");
+      const removedList = currentExpectedTags.filter(t => tagVerification[t] === "removed");
+      const addedList = Array.from(selectedAromas).filter(a => !currentExpectedTags.includes(a));
+      const checkedCount = confirmedList.length + removedList.length;
+
+      if (!totalExpected) {
+        return {
+          hasReference: false,
+          pct: null,
+          confidenceLabel: "Assaggio libero",
+          explanation: "Scheda compilata senza profilo di riferimento preimpostato: vale la tua osservazione diretta nel calice.",
+          confirmedList,
+          removedList,
+          addedList
+        };
+      }
+
+      // Se l'utente non ha ancora verificato i descrittori (es. inesperienza o assaggio rapido), non penalizziamo
+      if (checkedCount === 0) {
+        return {
+          hasReference: true,
+          pct: null,
+          confidenceLabel: "Verifica in allenamento (nessun descrittore spuntato)",
+          explanation: "Non hai ancora confermato (✓) o escluso (✕) i descrittori attesi nelle fasi 4 e 5: una differenza rispetto al profilo tipico può dipendere da temperatura, stile della bottiglia o da un naso/palato ancora in allenamento.",
+          confirmedList,
+          removedList,
+          addedList
+        };
+      }
+
+      // Calcolo calibrato: premia i descrittori confermati e l'esplorazione (aggiunti), senza trattare l'inesperienza come errore
+      const confirmationRatio = confirmedList.length / totalExpected;
+      const explorationBonus = Math.min(0.15, addedList.length * 0.05);
+      const removalPenalty = (removedList.length / totalExpected) * 0.25;
+      const rawPct = Math.round(Math.min(100, Math.max(35, (confirmationRatio * 85 + 15 + explorationBonus * 100 - removalPenalty * 100))));
+
+      let confidenceLabel = "Alta aderenza al profilo tipico";
+      let explanation = "Le sensazioni rilevate nel calice rispecchiano molto bene il carattere atteso per questa tipologia e terroir.";
+
+      if (checkedCount <= 2) {
+        confidenceLabel = "Aderenza indicativa (pochi descrittori verificati)";
+        explanation = "Hai verificato solo alcuni descrittori: in degustazione è normale che un naso meno allenato o una temperatura diversa mettano in evidenza solo i profumi più immediati.";
+      } else if (rawPct < 60) {
+        confidenceLabel = "Profilo personale / divergente dalle attese";
+        explanation = "Il calice mostra sfumature diverse dall'ipotesi di partenza: può dipendere dall'annata, dall'affinamento, dalla temperatura di servizio oppure dalla sensibilità individuale di chi assaggia.";
+      } else if (rawPct < 80) {
+        confidenceLabel = "Buona coerenza con sfumature personali";
+        explanation = "Riconosciuti diversi tratti tipici del vino, affiancati da percezioni personali che arricchiscono la lettura del calice.";
+      }
+
+      return {
+        hasReference: true,
+        pct: rawPct,
+        confidenceLabel,
+        explanation,
+        confirmedList,
+        removedList,
+        addedList
+      };
+    }
+
+    function computeScore() {
+      const pai = Number(document.getElementById("gusPai").value) || 6;
+      const b = computeBalance();
+      const align = computeExpectationAlignment();
+      const balanceBonus = Math.max(0, 11 - Math.abs(b.delta) * 3.5);
+      const aromaBonus = Math.min(7, selectedAromas.size * 1.4);
+      const alignBonus = align.pct !== null ? Math.round((align.pct / 100) * 5) : 2;
+      const raw = 70 + Math.min(11, pai * 0.85) + balanceBonus + aromaBonus + alignBonus;
+      return Math.min(99, Math.max(70, Math.round(raw)));
+    }
+
+    function printTastingSheet() {
+      applyCharmatInhibition();
+      const evoInput = document.getElementById("glassEvolution");
+      const comInput = document.getElementById("personalComment");
+      const evoBox = document.getElementById("evolutionFieldBox");
+      const comBox = document.getElementById("commentFieldBox");
+
+      const evoEmpty = !evoInput.value.trim();
+      const comEmpty = !comInput.value.trim();
+      if (evoEmpty) evoBox.classList.add("print-hide-empty");
+      if (comEmpty) comBox.classList.add("print-hide-empty");
+
+      const revPairs = [
+        ["revWineryName", "revWineryField"],
+        ["revWineryLocation", "revLocationField"],
+        ["revWineryProfile", "revWineryProfileField"],
+        ["revWinesTasted", "revWinesTastedField"],
+        ["revSuitableFor", "revSuitableForField"]
+      ];
+      let anyRevFilled = false;
+      revPairs.forEach(([inpId, fldId]) => {
+        const val = document.getElementById(inpId).value.trim();
+        const fld = document.getElementById(fldId);
+        if (!val) fld.classList.add("print-hide-field");
+        else { fld.classList.remove("print-hide-field"); anyRevFilled = true; }
+      });
+
+      const revCard = document.getElementById("wineryReviewCard");
+      if (!anyRevFilled) revCard.classList.add("print-hide-empty");
+      else revCard.classList.remove("print-hide-empty");
+
+      syncPrintGlossaryOption();
+      window.print();
+
+      setTimeout(() => {
+        evoBox.classList.remove("print-hide-empty");
+        comBox.classList.remove("print-hide-empty");
+        revCard.classList.remove("print-hide-empty");
+        revPairs.forEach(([, fldId]) => document.getElementById(fldId).classList.remove("print-hide-field"));
+      }, 600);
+    }
+
+    function getPairingSuggestion() {
+      const type = document.getElementById("wineType").value;
+      const zone = document.getElementById("wineZone").value.toLowerCase();
+      const body = document.getElementById("gusBody").value;
+
+      if (zone.includes("oliena") || zone.includes("mamoiada") || zone.includes("jerzu") || zone.includes("cannonau")) {
+        return "Porcetto arrosto, agnello in umido, paste al ragù di cinghiale, pecorino stagionato sardo.";
+      }
+      if (zone.includes("gallura") || zone.includes("limbara") || zone.includes("vermentino")) {
+        return "Fregula ai frutti di mare, crostacei, zuppa gallurese, pesce al forno o alla griglia.";
+      }
+      if (zone.includes("sulcis") || zone.includes("carignano")) {
+        return "Tonno alla carlofortina, carni rosse alla brace, pecorino stagionato.";
+      }
+      if (zone.includes("mandrolisai")) {
+        return "Salumi sardi, malloreddus al sugo di carne, arrosti misti.";
+      }
+      if (zone.includes("bosa") || zone.includes("vernaccia") || zone.includes("oristano")) {
+        return "Bottarga di muggine (se secco), dolci alle mandorle e formaggi stagionati o erborinati (se dolce/riserva).";
+      }
+      if (zone.includes("terralba")) {
+        return "Carni arrosto, pecora in cappotto, formaggi ovini stagionati.";
+      }
+      if (zone.includes("trexenta") || zone.includes("serdiana") || body.includes("Potente")) {
+        return "Carni rosse arrosto o brasate, selvaggina, pecorino sardo molto stagionato, calice da meditazione.";
+      }
+      if (type === "Bianco") {
+        return body.includes("Strutturato")
+          ? "Primi piatti di mare saporiti, pesci al forno, carni bianche delicate."
+          : "Antipasti di mare, crudi, fritture leggere, formaggi freschi.";
+      }
+      if (type === "Rosato") {
+        return "Zuppe di pesce, salumi leggeri, torte salate, cucina mediterranea.";
+      }
+      if (type.includes("Spumante")) {
+        return "Aperitivo, fritture croccanti, ostriche e antipasti delicati.";
+      }
+      if (type.includes("Passito") || type.includes("Liquoroso")) {
+        return "Pasticceria secca alle mandorle, formaggi stagionati o erborinati.";
+      }
+      return "Secondi di carne arrosto o brasata, primi strutturati, formaggi stagionati.";
+    }
+
+    function renderFinalSummary() {
+      const name = document.getElementById("wineName").value.trim() || "Vino senza nome";
+      const type = document.getElementById("wineType").value;
+      const vintage = document.getElementById("wineVintage").value.trim();
+      const grape = document.getElementById("wineGrape").value.trim();
+      const zone = document.getElementById("wineZone").value.trim();
+      const producer = document.getElementById("wineProducer").value.trim();
+      const abv = document.getElementById("wineAbv").value;
+      const tempActual = document.getElementById("tempActual").value;
+      const tempTarget = document.getElementById("tempTarget").value;
+      const glassType = document.getElementById("glassType").value;
+      const dt = document.getElementById("tastingDateTime").value;
+      const pai = document.getElementById("gusPai").value;
+      const b = computeBalance();
+      const score = computeScore();
+      const align = computeExpectationAlignment();
+
+      document.getElementById("finalScoreBadge").textContent = `Valutazione calice: ${score}/100`;
+
+      const blindBtn = document.getElementById("toggleBlindSummaryBtn");
+      blindBtn.style.display = isBlindMode ? "inline-flex" : "none";
+      const hideIdentity = isBlindMode && !blindRevealedInSummary;
+
+      const aromasText = selectedAromas.size ? Array.from(selectedAromas).join(", ") : "Nessun descrittore selezionato";
+      const customOlf = document.getElementById("olfNotes").value.trim();
+      const customGus = document.getElementById("gusRetronasal").value.trim();
+      const effVal = document.getElementById("visEffervescence").value;
+
+      let alignmentHtml = "";
+      if (align.hasReference && !hideIdentity) {
+        const pctBadge = align.pct !== null ? `${align.pct}%` : "In allenamento";
+        const barWidth = align.pct !== null ? align.pct : 50;
+        alignmentHtml = `
+          <div class="alignment-card">
+            <div class="alignment-header">
+              <span class="label-with-info"><strong style="font-size:0.86rem;color:var(--primary);">Aderenza ai risultati attesi: ${escapeHtml(pctBadge)}</strong><button type="button" class="info-i-btn" title="Info su aderenza ai risultati attesi" onclick="openTermPopover('aderenza')">i</button></span>
+              <span class="tag">${escapeHtml(align.confidenceLabel)}</span>
+            </div>
+            ${align.pct !== null ? `<div class="alignment-meter"><div class="alignment-fill" style="width:${barWidth}%"></div></div>` : ""}
+            <div class="hint" style="margin-top:4px;line-height:1.45;">${escapeHtml(align.explanation)}</div>
+          </div>
+        `;
+      }
+
+      let didacticSummaryHtml = "";
+      if ((currentExpectationSmell || currentExpectationTaste) && !hideIdentity) {
+        didacticSummaryHtml = `
+          <div class="expectation-box" style="margin-bottom:14px;">
+            <strong class="box-title">Confronto Didattico: Cosa aspettarsi vs Tuo assaggio</strong>
+            ${currentExpectationSmell ? `<div class="exp-row"><strong>Olfatto atteso:</strong> ${escapeHtml(currentExpectationSmell)}</div>` : ""}
+            ${currentExpectationTaste ? `<div class="exp-row"><strong>Gusto atteso:</strong> ${escapeHtml(currentExpectationTaste)}</div>` : ""}
+            <div style="margin-top:8px;font-size:0.85rem;">
+              <div><strong>✓ Confermati nel calice:</strong> ${align.confirmedList.length ? escapeHtml(align.confirmedList.join(", ")) : "nessuno segnato"}</div>
+              <div><strong>+ Aggiunti dal tuo assaggio:</strong> ${align.addedList.length ? escapeHtml(align.addedList.join(", ")) : "nessuno"}</div>
+              <div><strong>✕ Sottratti / non percepiti:</strong> ${align.removedList.length ? escapeHtml(align.removedList.join(", ")) : "nessuno"}</div>
+            </div>
+            ${alignmentHtml}
+          </div>
+        `;
+      }
+
+      document.getElementById("finalSummaryContent").innerHTML = `
+        <div class="summary-hero ${hideIdentity ? "blind-hidden" : ""}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div>
+              <h3 style="margin:0 0 3px;font-size:1.14rem;color:var(--primary);">${escapeHtml(name)} ${vintage ? `(${escapeHtml(vintage)})` : ""}</h3>
+              <div class="hint">Degustazione del ${escapeHtml(dt)}</div>
+            </div>
+            <span class="tag">${escapeHtml(type)}</span>
+          </div>
+          <div class="summary-meta-grid">
+            ${zone ? `<div><strong>Terroir / Zona:</strong> ${escapeHtml(zone)}</div>` : ""}
+            ${grape ? `<div><strong>Vitigno:</strong> ${escapeHtml(grape)}</div>` : ""}
+            ${producer ? `<div><strong>Produttore:</strong> ${escapeHtml(producer)}</div>` : ""}
+            ${abv ? `<div><strong>Gradazione:</strong> ${escapeHtml(abv)}% Vol</div>` : ""}
+            <div><strong>Servizio:</strong> ${tempActual ? `${escapeHtml(tempActual)} °C (rif. ${escapeHtml(tempTarget)} °C)` : `Rif. ${escapeHtml(tempTarget)} °C`} · ${escapeHtml(glassType)}</div>
+          </div>
+        </div>
+
+        ${hideIdentity ? `<div class="blind-banner"><span>🙈 Etichetta ancora coperta (degustazione alla cieca). Tocca <strong>Svela / Nascondi etichetta</strong> in alto quando sei pronto.</span></div>` : ""}
+
+        ${didacticSummaryHtml}
+
+        <div class="sensory-block">
+          <div style="font-size:0.86rem;font-weight:700;color:var(--primary);margin-bottom:8px;">Profilo Gustativo & Tattile</div>
+          <div class="sensory-bars">
+            ${TASTE_DIMENSIONS.map(d => {
+              const val = tasteValues[d.id] || 3;
+              return `<div class="s-row">
+                <span>${d.label.split(" ")[0]}</span>
+                <div class="s-track"><div class="s-fill" style="width:${val * 20}%"></div></div>
+                <strong>${val}/5</strong>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="balance-panel">
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;">
+            <span>← Durezze</span>
+            <span>Bilancia Gustativa</span>
+            <span>Morbidezze →</span>
+          </div>
+          <div class="balance-bar">
+            <div class="balance-marker" style="left:${b.pct}%;"></div>
+          </div>
+          <div style="font-size:0.86rem;font-weight:600;text-align:center;">${escapeHtml(b.label)}</div>
+        </div>
+
+        <div class="summary-details-box">
+          <div><strong>Vista:</strong> ${escapeHtml(document.getElementById("visClarity").value)}, ${escapeHtml(document.getElementById("visColor").value)}, ${escapeHtml(document.getElementById("visConsistency").value)}${effVal && !effVal.startsWith("Assente") ? `, ${escapeHtml(effVal)}` : ""}.</div>
+          <div><strong>Olfatto:</strong> ${escapeHtml(document.getElementById("olfIntensity").value)}, ${escapeHtml(document.getElementById("olfComplexity").value)} — ${escapeHtml(aromasText)}${customOlf ? ` (${escapeHtml(customOlf)})` : ""}.</div>
+          <div><strong>Gusto & Retrolfatto:</strong> ${escapeHtml(document.getElementById("gusBody").value)}, PAI ${escapeHtml(pai)}s${customGus ? ` — ${escapeHtml(customGus)}` : ""}.</div>
+        </div>
+
+        <div class="expectation-box">
+          <strong class="box-title">Abbinamenti territoriali consigliati</strong>
+          <div>${escapeHtml(getPairingSuggestion())}</div>
+        </div>
+      `;
+      syncPrintGlossaryOption();
+    }
+
+    function prefillWineryFromWine() {
+      const prod = document.getElementById("wineProducer").value.trim();
+      const zone = document.getElementById("wineZone").value.trim();
+      const wName = document.getElementById("wineName").value.trim();
+      const vintage = document.getElementById("wineVintage").value.trim();
+      const labelFull = wName ? `${wName}${vintage ? ` (${vintage})` : ""}` : "";
+
+      if (prod && !document.getElementById("revWineryName").value.trim()) {
+        document.getElementById("revWineryName").value = prod;
+      }
+      if (zone && !document.getElementById("revWineryLocation").value.trim()) {
+        document.getElementById("revWineryLocation").value = zone;
+      }
+      if (labelFull) {
+        const curWines = document.getElementById("revWinesTasted").value.trim();
+        if (!curWines.toLowerCase().includes(wName.toLowerCase())) {
+          document.getElementById("revWinesTasted").value = curWines
+            ? `${curWines}\n• ${labelFull}: `
+            : `${labelFull}: `;
+        }
+      }
+      if (!document.getElementById("revSuitableFor").value.trim()) {
+        document.getElementById("revSuitableFor").value = getPairingSuggestion();
+      }
+      showToast("✓ Dati ripresi dalla scheda del vino");
+    }
+
+    function appendSameWineryWines() {
+      const wineryInput = (document.getElementById("revWineryName").value || document.getElementById("wineProducer").value || "").trim().toLowerCase();
+      const curName = (document.getElementById("wineName").value || "").trim().toLowerCase();
+      const candidates = cellar.filter(item => {
+        const sameProducer = wineryInput && (
+          (item.producer && item.producer.toLowerCase().includes(wineryInput)) ||
+          (item.revWineryName && item.revWineryName.toLowerCase().includes(wineryInput))
+        );
+        return sameProducer && (item.name || "").toLowerCase() !== curName;
+      });
+
+      if (!candidates.length) {
+        showToast("Nessun altro vino della stessa cantina trovato in Cantina");
+        return;
+      }
+
+      const lines = candidates.map(c => {
+        const title = `${c.name || "Vino"}${c.vintage ? ` ${c.vintage}` : ""}`;
+        const fit = c.revSuitableFor || c.pairing || "";
+        return `• ${title}${fit ? ` — adatto a: ${fit}` : ""}`;
+      });
+      const target = document.getElementById("revWinesTasted");
+      target.value = target.value.trim() ? `${target.value.trim()}\n${lines.join("\n")}` : lines.join("\n");
+      showToast(`✓ Aggiunti ${candidates.length} vini della stessa cantina`);
+    }
+
+    function saveToCellar() {
+      const entry = {
+        id: Date.now(),
+        dateTime: document.getElementById("tastingDateTime").value || formatItalianDateTime(new Date()),
+        name: document.getElementById("wineName").value.trim() || "Degustazione senza titolo",
+        type: document.getElementById("wineType").value,
+        vintage: document.getElementById("wineVintage").value.trim(),
+        grape: document.getElementById("wineGrape").value.trim(),
+        zone: document.getElementById("wineZone").value.trim(),
+        producer: document.getElementById("wineProducer").value.trim(),
+        abv: document.getElementById("wineAbv").value,
+        notes: document.getElementById("wineNotes").value.trim(),
+        tempActual: document.getElementById("tempActual").value,
+        tempTarget: document.getElementById("tempTarget").value,
+        glassType: document.getElementById("glassType").value,
+        aromas: Array.from(selectedAromas),
+        taste: { ...tasteValues },
+        body: document.getElementById("gusBody").value,
+        pai: document.getElementById("gusPai").value,
+        retronasal: document.getElementById("gusRetronasal").value.trim(),
+        balanceLabel: computeBalance().label,
+        score: computeScore(),
+        alignmentPct: computeExpectationAlignment().pct,
+        pairing: getPairingSuggestion(),
+        evolution: document.getElementById("glassEvolution").value.trim(),
+        comment: document.getElementById("personalComment").value.trim(),
+        expectationSmell: currentExpectationSmell,
+        expectationTaste: currentExpectationTaste,
+        expectedTags: currentExpectedTags,
+        tagVerification: { ...tagVerification },
+        revWineryName: document.getElementById("revWineryName").value.trim(),
+        revWineryLocation: document.getElementById("revWineryLocation").value.trim(),
+        revWineryProfile: document.getElementById("revWineryProfile").value.trim(),
+        revWinesTasted: document.getElementById("revWinesTasted").value.trim(),
+        revSuitableFor: document.getElementById("revSuitableFor").value.trim()
+      };
+      cellar.unshift(entry);
+      localStorage.setItem("gran_sommelier_cellar_v4", JSON.stringify(cellar));
+      renderCellar();
+      showToast("✓ Scheda salvata nella tua Cantina!");
+    }
+
+    function saveQuickToCellar() {
+      const entry = {
+        id: Date.now(),
+        dateTime: formatItalianDateTime(new Date()),
+        name: document.getElementById("qName").value.trim() || "Degustazione rapida",
+        type: document.getElementById("qType").value,
+        vintage: document.getElementById("qVintage").value.trim(),
+        grape: "",
+        zone: document.getElementById("qZone").value.trim(),
+        producer: "",
+        abv: document.getElementById("qAbv").value,
+        notes: "",
+        tempActual: document.getElementById("qTemp").value,
+        tempTarget: document.getElementById("qTemp").value || 14,
+        glassType: "",
+        aromas: [],
+        taste: { sweetness: 3, alcohol: 3, acidity: 3, tannin: 3, sapidity: 3 },
+        body: "Di medio corpo",
+        pai: document.getElementById("qPai").value || 7,
+        balanceLabel: "Scheda rapida",
+        score: 84,
+        pairing: "",
+        comment: document.getElementById("qNotes").value.trim()
+      };
+      cellar.unshift(entry);
+      localStorage.setItem("gran_sommelier_cellar_v4", JSON.stringify(cellar));
+      renderCellar();
+      showToast("✓ Degustazione rapida salvata in Cantina!");
+    }
+
+    function transferQuickToFull() {
+      document.getElementById("wineName").value = document.getElementById("qName").value;
+      document.getElementById("wineType").value = document.getElementById("qType").value;
+      document.getElementById("wineVintage").value = document.getElementById("qVintage").value;
+      document.getElementById("wineZone").value = document.getElementById("qZone").value;
+      document.getElementById("wineAbv").value = document.getElementById("qAbv").value;
+      document.getElementById("tempActual").value = document.getElementById("qTemp").value;
+      document.getElementById("gusPai").value = document.getElementById("qPai").value;
+      document.getElementById("personalComment").value = document.getElementById("qNotes").value;
+      switchView("degusta");
+      goStep(0);
+    }
+
+    function renderCellar() {
+      document.getElementById("cellarCountBadge").textContent = cellar.length;
+      const list = document.getElementById("cellarList");
+      const q = (document.getElementById("cellarFilterText").value || "").toLowerCase();
+      const t = document.getElementById("cellarFilterType").value;
+
+      const filtered = cellar.filter(item => {
+        const matchText = !q ||
+          (item.name && item.name.toLowerCase().includes(q)) ||
+          (item.zone && item.zone.toLowerCase().includes(q)) ||
+          (item.producer && item.producer.toLowerCase().includes(q));
+        const matchType = !t || item.type === t;
+        return matchText && matchType;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<p class="hint">Nessuna scheda trovata in Cantina.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => `
+        <div class="cellar-item">
+          <div class="cellar-top">
+            <div>
+              <strong>${escapeHtml(item.name)} ${item.vintage ? `(${escapeHtml(item.vintage)})` : ""}</strong>
+              <div class="hint">📅 ${escapeHtml(item.dateTime || "")}</div>
+            </div>
+            <span class="tag">${item.score || 85}/100</span>
+          </div>
+          <div style="margin-top:6px;font-size:0.85rem;">
+            <span class="tag">${escapeHtml(item.type)}</span>
+            ${item.zone ? `<span class="tag">${escapeHtml(item.zone)}</span>` : ""}
+            ${item.pai ? `<span class="tag">PAI ${escapeHtml(item.pai)}s</span>` : ""}
+          </div>
+          ${item.comment ? `<p style="margin:8px 0 0;font-size:0.86rem;">${escapeHtml(item.comment)}</p>` : ""}
+          <div style="margin-top:10px;display:flex;gap:8px;">
+            <button class="icon-btn" style="color:var(--primary);border-color:var(--border);" onclick="loadFromCellar(${item.id})">Riapri scheda</button>
+            <button class="icon-btn" style="color:var(--danger);border-color:var(--border);" onclick="deleteFromCellar(${item.id})">Elimina</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function loadFromCellar(id) {
+      const item = cellar.find(c => c.id === id);
+      if (!item) return;
+      applyWineTemplate(item);
+      tagVerification = item.tagVerification ? { ...item.tagVerification } : {};
+      selectedAromas = new Set(item.aromas || []);
+      syncAromaChipButtons();
+      document.getElementById("tastingDateTime").value = item.dateTime || formatItalianDateTime(new Date());
+      document.getElementById("tempActual").value = item.tempActual || "";
+      document.getElementById("gusBody").value = item.body || "Strutturato";
+      document.getElementById("gusPai").value = item.pai || 8;
+      document.getElementById("gusRetronasal").value = item.retronasal || "";
+      document.getElementById("glassEvolution").value = item.evolution || "";
+      document.getElementById("personalComment").value = item.comment || "";
+      document.getElementById("revWineryName").value = item.revWineryName || "";
+      document.getElementById("revWineryLocation").value = item.revWineryLocation || "";
+      document.getElementById("revWineryProfile").value = item.revWineryProfile || "";
+      document.getElementById("revWinesTasted").value = item.revWinesTasted || "";
+      document.getElementById("revSuitableFor").value = item.revSuitableFor || "";
+      if (item.taste) {
+        Object.keys(item.taste).forEach(k => setTasteDimension(k, item.taste[k]));
+      }
+      setBlindMode(false);
+      switchView("degusta");
+      goStep(5);
+    }
+
+    let pendingDeleteId = null;
+    function deleteFromCellar(id) {
+      if (pendingDeleteId !== id) {
+        pendingDeleteId = id;
+        showToast("Tocca di nuovo 'Elimina' per confermare la rimozione");
+        setTimeout(() => { if (pendingDeleteId === id) pendingDeleteId = null; }, 3500);
+        return;
+      }
+      pendingDeleteId = null;
+      cellar = cellar.filter(c => c.id !== id);
+      localStorage.setItem("gran_sommelier_cellar_v4", JSON.stringify(cellar));
+      renderCellar();
+      showToast("✓ Scheda rimossa dalla Cantina");
+    }
+
+    function renderCompareSelectors() {
+      const container = document.getElementById("compareSelectors");
+      if (cellar.length < 2) {
+        container.innerHTML = `<p class="hint span-2">Salva almeno 2 degustazioni in Cantina per attivare il confronto tra calici.</p>`;
+        document.getElementById("compareResult").innerHTML = "";
+        return;
+      }
+      const options = `<option value="">— Scegli vino —</option>` +
+        cellar.map(c => `<option value="${c.id}">${escapeHtml(c.name)} ${c.vintage ? `(${escapeHtml(c.vintage)})` : ""}</option>`).join("");
+
+      container.innerHTML = [0, 1, 2].map(idx => `
+        <div class="field">
+          <label>Calice ${idx + 1} ${idx === 2 ? "(facoltativo)" : ""}</label>
+          <select class="cmp-select" onchange="runCompare()">${options}</select>
+        </div>
+      `).join("");
+    }
+
+    function runCompare() {
+      const sels = Array.from(document.querySelectorAll(".cmp-select")).map(s => Number(s.value)).filter(Boolean);
+      const items = sels.map(id => cellar.find(c => c.id === id)).filter(Boolean);
+      const box = document.getElementById("compareResult");
+      if (items.length < 2) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+            <tr style="background:var(--bg-soft);">
+              <th style="padding:9px;text-align:left;border:1px solid var(--border);">Parametro</th>
+              ${items.map(i => `<th style="padding:9px;text-align:left;border:1px solid var(--border);">${escapeHtml(i.name)}</th>`).join("")}
+            </tr>
+            <tr>
+              <td style="padding:8px;border:1px solid var(--border);"><strong>Annata / Zona</strong></td>
+              ${items.map(i => `<td style="padding:8px;border:1px solid var(--border);">${escapeHtml(i.vintage || "-")} · ${escapeHtml(i.zone || "-")}</td>`).join("")}
+            </tr>
+            <tr>
+              <td style="padding:8px;border:1px solid var(--border);"><strong>Vitigno & Gradazione</strong></td>
+              ${items.map(i => `<td style="padding:8px;border:1px solid var(--border);">${escapeHtml(i.grape || "-")} ${i.abv ? `(${escapeHtml(String(i.abv))}%)` : ""}</td>`).join("")}
+            </tr>
+            <tr>
+              <td style="padding:8px;border:1px solid var(--border);"><strong>Corpo & PAI</strong></td>
+              ${items.map(i => `<td style="padding:8px;border:1px solid var(--border);">${escapeHtml(i.body || "-")} · ${escapeHtml(String(i.pai || "-"))}s</td>`).join("")}
+            </tr>
+            <tr>
+              <td style="padding:8px;border:1px solid var(--border);"><strong>Equilibrio</strong></td>
+              ${items.map(i => `<td style="padding:8px;border:1px solid var(--border);">${escapeHtml(i.balanceLabel || "-")}</td>`).join("")}
+            </tr>
+            <tr>
+              <td style="padding:8px;border:1px solid var(--border);"><strong>Valutazione</strong></td>
+              ${items.map(i => `<td style="padding:8px;border:1px solid var(--border);"><strong>${i.score || "-"}/100</strong></td>`).join("")}
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function exportCellar() {
+      const blob = new Blob([JSON.stringify(cellar, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `gran-sommelier-cantina-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("✓ Backup JSON scaricato sul dispositivo");
+    }
+
+    function importCellar(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported)) throw new Error("Formato non valido");
+          const existingIds = new Set(cellar.map(c => c.id));
+          imported.forEach(item => {
+            if (!existingIds.has(item.id)) cellar.push(item);
+          });
+          localStorage.setItem("gran_sommelier_cellar_v4", JSON.stringify(cellar));
+          renderCellar();
+          showToast("✓ Backup JSON importato con successo!");
+        } catch (err) {
+          showToast("⚠ File JSON non valido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetForm() {
+      document.getElementById("quickSearch").value = "";
+      document.getElementById("sardiniaAtlas").value = "";
+      document.getElementById("expectationContainer").innerHTML = "";
+            currentExpectationSmell = "";
+      currentExpectationTaste = "";
+      currentExpectedTags = [];
+      currentStyleVariants = [];
+      activeAtlasFilter = "all";
+      document.querySelectorAll("#atlasFilterPills .f-pill").forEach((b, i) => b.classList.toggle("active", i === 0));
+      populateAtlasSelect("all");
+      tagVerification = {};
+      const glChk = document.getElementById("includeGlossaryPrint");
+      if (glChk) glChk.checked = false;
+      syncPrintGlossaryOption();
+      setBlindMode(false);
+      ["wineName", "wineVintage", "wineGrape", "wineZone", "wineProducer", "wineAbv", "wineNotes", "tempActual", "olfNotes", "gusRetronasal", "glassEvolution", "personalComment", "revWineryName", "revWineryLocation", "revWineryProfile", "revWinesTasted", "revSuitableFor"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("tastingDateTime").value = formatItalianDateTime(new Date());
+      selectedAromas.clear();
+      syncAromaChipButtons();
+      TASTE_DIMENSIONS.forEach(d => setTasteDimension(d.id, d.default));
+      goStep(0);
+    }
+
+    const GLOSSARY_TERMS = {
+      denominazioni: {
+        title: "DOC, DOCG e IGT",
+        body: "<strong>DOC / DOCG</strong> indicano denominazioni di origine controllata (e garantita) legate a disciplinari più stringenti su zona, vitigni e resa; <strong>IGT</strong> (Indicazione Geografica Tipica) identifica vini legati a un territorio con disciplinari spesso più flessibili.",
+        example: "<strong>Esempio comune:</strong> come distinguere un prodotto con regole di zona e lavorazione ben definite (es. Vermentino di Gallura DOCG o Cannonau DOC) da un'indicazione territoriale più ampia come Isola dei Nuraghi IGT."
+      },
+      stili: {
+        title: "Stili del vino & Spumantizzazione",
+        body: "Oltre a fermi, rosati, passiti/dolci e ossidativi, negli spumanti <strong>Metodo Classico</strong> la presa di spuma avviene in bottiglia (spesso con sosta sui lieviti), mentre nello <strong>Charmat</strong> avviene in autoclave (più fresco e immediato). <strong>Pas Dosé / Extra Brut / Brut</strong> indicano il grado di secchezza finale.",
+        example: "<strong>Esempio comune:</strong> come la differenza tra una bollicina più immediata e fruttata e una con sosta sui lieviti che aggiunge una lieve sfumatura di crosta di pane, o tra un gusto asciutto e uno più dolce."
+      },
+      consistenza: {
+        title: "Consistenza (archetti / lacrime)",
+        body: "È la fluidità o densità apparente del vino sulle pareti del calice quando lo fai roteare. Dipende soprattutto da alcol, morbidezza/glicerina e zuccheri residui: va da <em>scorrevole</em> a <em>consistente</em> o <em>molto consistente</em>.",
+        example: "<strong>Esempio comune:</strong> è come confrontare l'acqua che scivola via veloce da un bicchiere con uno sciroppo o un olio che scende più lento lasciando una scia più marcata sul vetro."
+      },
+      perlage: {
+        title: "Perlage & Effervescenza",
+        body: "Indica l'insieme delle bollicine negli spumanti o frizzanti: si valuta la <strong>finezza</strong> (bollicine piccole e numerose), la <strong>vivacità</strong> e la <strong>persistenza</strong> della catenella nel calice.",
+        example: "<strong>Esempio comune:</strong> è come la differenza tra una bibita frizzante con bolle grosse che svaniscono subito e un calice di spumante con micro-bollicine ordinate che risalgono piano dal fondo."
+      },
+      intensita: {
+        title: "Intensità olfattiva",
+        body: "Misura quanto i profumi del vino arrivano al naso in modo nitido e pronunciato oppure delicato e riservato, prima e dopo la leggera roteazione del calice.",
+        example: "<strong>Esempio comune:</strong> è come sbucciare un'arancia o aprire un barattolo di caffè macinato e sentire l'aroma subito netto, rispetto ad annusare un'erba delicata che chiede di avvicinare bene il naso."
+      },
+      complessita: {
+        title: "Complessità olfattiva",
+        body: "Indica la ricchezza e l'articolazione delle famiglie aromatiche percepite (floreale, fruttato, erbaceo, minerale, speziato, terziario): un vino complesso offre più sfumature distinte.",
+        example: "<strong>Esempio comune:</strong> è la differenza tra sentire un solo profumo netto — come il limone appena tagliato — e cogliere più strati insieme, come agrumi, fiori, erbe aromatiche e mandorla."
+      },
+      sweetness: {
+        title: "Morbidezza / Dolcezza",
+        body: "Indica la sensazione di dolcezza zuccherina (nei vini dolci/passiti) o di rotondità e avvolgenza tattile al palato (data da glicerina, alcol e morbidezza complessiva).",
+        example: "<strong>Esempio comune:</strong> la dolcezza ricorda una pesca matura o il miele; la morbidezza tattile in un vino secco ricorda la sensazione rotonda e vellutata di un olio buono o di una crema leggera."
+      },
+      alcohol: {
+        title: "Calore alcolico",
+        body: "È la sensazione pseudo-calorica avvertita al centro della bocca o in gola dopo aver deglutito un vino più ricco di gradi alcolici.",
+        example: "<strong>Esempio comune:</strong> è come la leggera 'vampa' o tepore che si avverte al centro del palato o in gola dopo un sorso di liquore o un piatto molto caldo."
+      },
+      acidity: {
+        title: "Freschezza (acidità)",
+        body: "È la componente acida che stimola la salivazione, dà vivacità al sorso e alleggerisce il palato, rendendo il vino più scorrevole e dinamico.",
+        example: "<strong>Esempio comune:</strong> è come mordere uno spicchio di limone, una mela verde acidula o un pomodoro fresco e sentire subito la bocca salivare ai lati della lingua."
+      },
+      tannin: {
+        title: "Tannino",
+        body: "Sostanza naturale (polifenolo) presente soprattutto in bucce, vinaccioli e raspi — e talvolta ceduta dal legno. Più che un sapore, dà una <strong>sensazione tattile di asciughezza o leggera ruvidezza</strong> su gengive e lingua.",
+        example: "<strong>Esempio comune:</strong> è come bere un tè nero lasciato in infusione a lungo o assaggiare un cachi acerbo che 'lega' e asciuga gengive, lingua e guance."
+      },
+      sapidity: {
+        title: "Sapidità / Mineralità",
+        body: "È la sensazione salina o minerale percepita al palato che richiama l'acqua, la pietra o l'ambiente marino/terroso e invoglia a bere.",
+        example: "<strong>Esempio comune:</strong> è come la scia fresca e leggermente salata o di pietra bagnata che ricorda l'aria di mare, la buccia salata o l'acqua sorgiva."
+      },
+      bilancia: {
+        title: "Durezze, Morbidezze & Bilancia Gustativa",
+        body: "Le <strong>durezze</strong> (freschezza/acidità, tannino, sapidità/mineralità) danno slancio e tensione; le <strong>morbidezze</strong> (morbidezza/dolcezza, calore alcolico) danno rotondità. La bilancia mostra l'armonia o la prevalenza di uno dei due poli.",
+        example: "<strong>Esempio comune:</strong> è come bilanciare la spinta fresca e croccante di una mela o dell'acqua frizzante con la rotondità avvolgente di un condimento morbido."
+      },
+      pai: {
+        title: "PAI — Persistenza Aromatica Intensa",
+        body: "È il tempo (in secondi) durante il quale le sensazioni gustative e aromatiche del vino restano nitide in bocca dopo averlo deglutito.",
+        example: "<strong>Esempio comune:</strong> è come mangiare un quadretto di cioccolato fondente o una caramella balsamica e contare quanti secondi resta netto il sapore in bocca dopo aver finito."
+      },
+      retrolfatto: {
+        title: "Retrolfatto",
+        body: "Sono i profumi e le note aromatiche che risalgono per via retronasale mentre tieni il vino in bocca o subito dopo la deglutizione, completando la percezione gustativa.",
+        example: "<strong>Esempio comune:</strong> è ciò che succede quando, dopo aver deglutito o espirando piano dal naso, 'risalgono' in bocca gli aromi di frutta, mandorla o spezie."
+      },
+      aderenza: {
+        title: "Aderenza ai risultati attesi",
+        body: "Confronta ciò che hai confermato (✓), aggiunto o sottratto (✕) con il profilo tipico atteso, tenendo conto del grado di verifica senza penalizzare chi è alle prime armi.",
+        example: "<strong>Esempio comune:</strong> è come confrontare ciò che ti aspettavi di trovare in un piatto o in un profumo con ciò che hai percepito davvero in quel momento, tenendo conto di naso, palato e temperatura."
+      }
+    };
+
+    function openTermPopover(key) {
+      const entry = GLOSSARY_TERMS[key];
+      if (!entry) return;
+      document.getElementById("termPopoverTitle").textContent = entry.title;
+      document.getElementById("termPopoverBody").innerHTML = entry.body;
+      document.getElementById("termPopoverExample").innerHTML = entry.example || "";
+      document.getElementById("termPopoverModal").classList.add("open");
+    }
+
+    function closeTermPopover() {
+      document.getElementById("termPopoverModal").classList.remove("open");
+    }
+
+    function syncPrintGlossaryOption() {
+      const checked = document.getElementById("includeGlossaryPrint").checked;
+      const box = document.getElementById("printGlossarySection");
+      if (!box) return;
+      box.classList.toggle("print-glossary-disabled", !checked);
+      if (checked) renderPrintGlossary();
+      else box.innerHTML = "";
+    }
+
+    function renderPrintGlossary() {
+      const box = document.getElementById("printGlossarySection");
+      if (!box) return;
+      const checked = document.getElementById("includeGlossaryPrint").checked;
+      box.classList.toggle("print-glossary-disabled", !checked);
+      if (!checked) {
+        box.innerHTML = "";
+        return;
+      }
+
+      const type = document.getElementById("wineType").value || "";
+      const isSparkling = type.toLowerCase().includes("spumante");
+      const isRed = type.toLowerCase().includes("rosso") || (tasteValues.tannin || 1) >= 3;
+
+      const keys = [
+        "denominazioni",
+        isSparkling ? "perlage" : "consistenza",
+        "intensita",
+        "complessita",
+        "acidity",
+        "sweetness",
+        "alcohol",
+        "sapidity",
+        isRed ? "tannino" : "stili",
+        "bilancia",
+        "retrolfatto",
+        "pai",
+        "aderenza"
+      ];
+
+      box.innerHTML = `
+        <h4>Glossario dei termini di degustazione (con esempi pratici)</h4>
+        ${keys.map(k => {
+          const item = GLOSSARY_TERMS[k];
+          if (!item) return "";
+          const cleanBody = item.body.replace(/<[^>]+>/g, "");
+          const cleanEx = (item.example || "").replace(/<[^>]+>/g, "");
+          return `<div class="glossary-item"><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(cleanBody)}${cleanEx ? ` <span class="glossary-example">${escapeHtml(cleanEx)}</span>` : ""}</div>`;
+        }).join("")}
+      `;
+    }
+
+    function closeHelp() {
+      document.getElementById("helpModal").classList.remove("open");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
