@@ -53,7 +53,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
       overscroll-behavior-y: contain;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
@@ -192,14 +192,16 @@
 
     .step-pill {
       flex: 1 0 auto;
+      min-height: 42px;
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       color: var(--text-muted);
       border-radius: 999px;
-      padding: 8px 13px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
       text-align: center;
       transition: all 0.2s ease;
     }
@@ -279,14 +281,19 @@
     }
 
     .f-pill {
-      padding: 6px 11px;
+      padding: 9px 14px;
+      min-height: 42px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: var(--bg-soft);
       color: var(--text);
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.15s ease;
     }
 
@@ -308,14 +315,16 @@
     }
 
     .v-btn {
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--accent);
+      padding: 8px 13px;
+      min-height: 42px;
+      border-radius: 9px;
+      border: 1.5px solid var(--accent);
       background: var(--bg-card);
       color: var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .v-btn.active {
@@ -442,17 +451,19 @@
     }
 
     .d-chip {
-      padding: 7px 11px;
+      padding: 9px 14px;
+      min-height: 42px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: var(--bg-card);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
+      touch-action: manipulation;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .d-chip.confirmed {
@@ -513,14 +524,16 @@
     }
 
     .chip {
-      padding: 8px 13px;
+      padding: 10px 14px;
+      min-height: 42px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .chip.selected {
@@ -984,11 +997,36 @@
       }
       body {
         background: #ffffff !important;
-        color: #1a1514 !important;
+        color: #14100f !important;
         padding: 0 !important;
         margin: 0 !important;
         font-size: 10.5pt;
-        line-height: 1.42;
+        line-height: 1.45;
+      }
+      .hint {
+        color: #3a312e !important;
+        font-size: 8.8pt !important;
+      }
+      .taste-delta-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4px 10px !important;
+      }
+      .taste-delta-item {
+        background: #fffdf9 !important;
+        border: 1px solid #cbbda8 !important;
+        padding: 3px 7px !important;
+        font-size: 8.6pt !important;
+      }
+      .s-row-enhanced {
+        display: grid !important;
+        grid-template-columns: 105px 1fr 225px !important;
+        align-items: center !important;
+        gap: 10px !important;
+        padding: 2px 0 !important;
+        border-bottom: none !important;
+      }
+      .s-row-top {
+        display: contents !important;
       }
       main {
         max-width: 100% !important;
@@ -1067,6 +1105,76 @@
     .print-header {
       display: none;
     }
+
+    .taste-delta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px 12px;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 560px) {
+      .taste-delta-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .taste-delta-item {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(184, 140, 46, 0.35);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+    }
+
+    [data-theme="dark"] .taste-delta-item {
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    @media (max-width: 600px) {
+      .header-top {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .brand {
+        flex: 1 1 100%;
+      }
+      .brand-title {
+        font-size: 1.08rem;
+      }
+      .brand-datetime {
+        font-size: 0.75rem;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .icon-btn {
+        padding: 8px 12px;
+        min-height: 40px;
+        font-size: 0.83rem;
+      }
+      .s-row-enhanced {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 5px !important;
+        padding: 6px 0;
+        border-bottom: 1px dashed var(--border);
+      }
+      .s-row-enhanced:last-child {
+        border-bottom: none;
+      }
+      .s-row-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1083,7 +1191,7 @@
           <ellipse cx="32" cy="51.5" rx="9.5" ry="2.5" fill="#e0bc64"/>
         </svg>
         <div class="brand-text">
-          <h1 class="brand-title">Gran Sommelier</h1>
+          <h1 class="brand-title">Gran Sommelier AI</h1>
           <div class="brand-datetime" id="liveClock">Caricamento data e ora...</div>
         </div>
       </div>
@@ -1260,6 +1368,7 @@
         </div>
 
         <div id="tempFeedback"></div>
+        <div id="defectsStep1" class="didactic-box" style="margin-top:14px;"></div>
 
         <div class="btn-row">
           <button class="btn" onclick="goStep(0)">← Indietro</button>
@@ -1323,6 +1432,8 @@
           </div>
         </div>
 
+        <div id="defectsStep2" class="didactic-box" style="margin-top:14px;"></div>
+
         <div class="btn-row">
           <button class="btn" onclick="goStep(1)">← Indietro</button>
           <button class="btn btn-primary" onclick="goStep(3)">Avanti: Olfatto →</button>
@@ -1368,6 +1479,8 @@
           <label for="olfNotes">Note olfattive libere (sfumature personali)</label>
           <input type="text" id="olfNotes" placeholder="Es. Mirto, elicriso, ciliegia matura, pepe nero, macchia mediterranea..." />
         </div>
+
+        <div id="defectsStep3" class="didactic-box" style="margin-top:14px;"></div>
 
         <div class="btn-row">
           <button class="btn" onclick="goStep(2)">← Indietro</button>
@@ -1419,6 +1532,8 @@
           <input type="text" id="gusRetronasal" placeholder="Es. Ritorno di frutti rossi maturi, mandorla amara, erbe aromatiche, finale sapido..." />
         </div>
 
+        <div id="defectsStep4" class="didactic-box" style="margin-top:14px;"></div>
+
         <div class="btn-row">
           <button class="btn" onclick="goStep(3)">← Indietro</button>
           <button class="btn btn-primary" onclick="goStep(5)">Avanti: Sintesi & Abbinamenti →</button>
@@ -1432,6 +1547,21 @@
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <button type="button" id="toggleBlindSummaryBtn" class="icon-btn" style="color:var(--primary);border-color:var(--border);display:none;" onclick="toggleBlindInSummary()">👁️ Svela / Nascondi etichetta</button>
             <span class="tag" id="finalScoreBadge">Punteggio: --/100</span>
+          </div>
+        </div>
+
+        <div class="didactic-box no-print" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div class="didactic-title" style="margin:0;">✍️ Relazione Narrativa &amp; Sintesi AI / Locale</div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="toneProfBtn" class="v-btn active" onclick="setNarrativeTone('professionale')">🎓 Professionale</button>
+              <button type="button" id="toneConvBtn" class="v-btn" onclick="setNarrativeTone('conviviale')">🥂 Conviviale</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="padding:10px 14px;font-size:0.88rem;" onclick="generateNarrativeReport()">✨ Genera / Aggiorna Relazione</button>
+            <button type="button" class="btn" style="padding:10px 14px;font-size:0.88rem;" onclick="shareTastingSheet()">📤 Condividi Scheda</button>
+            <button type="button" class="btn" style="padding:10px 14px;font-size:0.88rem;" onclick="speakTastingSheet()">🔊 Ascolta</button>
           </div>
         </div>
 
@@ -1452,6 +1582,7 @@
           <div class="card-header" style="margin-bottom:10px;padding-bottom:8px;">
             <h3 class="card-title" style="font-size:1rem;">Recensione della Cantina e del Vino / dei Vini Assaggiati (facoltativa)</h3>
             <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="icon-btn" style="color:var(--primary);border-color:var(--border);background:var(--accent-soft);" onclick="generateSmartWineryReview()">✨ Recensione automatica cantina</button>
               <button type="button" class="icon-btn" style="color:var(--primary);border-color:var(--border);" onclick="prefillWineryFromWine()">↩ Riprendi cantina e vino</button>
               <button type="button" class="icon-btn" style="color:var(--primary);border-color:var(--border);" onclick="appendSameWineryWines()">+ Altri vini stessa cantina</button>
             </div>
@@ -1652,7 +1783,7 @@
       <ul style="padding-left:18px;font-size:0.9rem;line-height:1.6;">
         <li><strong>Allenamento sensoriale (Conferma / Aggiungi / Sottrai):</strong> scegliendo un vino o terroir sardo vedi cosa aspettarti sia all'olfatto sia al gusto; nelle fasi 4 e 5 puoi confermare ciò che senti, sottrarre ciò che non avverti e aggiungere le tue sensazioni reali.</li>
         <li><strong>Degustazione alla cieca:</strong> attiva la spunta in alto nella Fase 1 per oscurare i dati dell'etichetta durante tutto l'assaggio e svelarli a comando nella sintesi finale.</li>
-        <li><strong>100% autonoma e privata:</strong> nessun campo obbligatorio, nessuna password, nessuna AI esterna.</li>
+        <li><strong>100% autonoma e privata:</strong> nessun campo obbligatorio, nessuna password, nessuna fotocamera o AI esterna.</li>
       </ul>
     </div>
   </div>
@@ -2333,7 +2464,211 @@
       { id: "sapidity", label: "Sapidità / Mineralità", group: "hard", default: 3 }
     ];
 
-    let currentStep = 0;
+        let narrativeTone = "professionale";
+    let generatedNarrativeHtml = "";
+    let selectedDefects = new Set();
+
+    const EXPECTED_TASTE_BY_TYPE = {
+      "Rosso": { sweetness: 3, alcohol: 4, acidity: 3, tannin: 4, sapidity: 3 },
+      "Bianco": { sweetness: 2, alcohol: 3, acidity: 4, tannin: 1, sapidity: 4 },
+      "Rosato": { sweetness: 3, alcohol: 3, acidity: 4, tannin: 1, sapidity: 3 },
+      "Spumante Metodo Classico": { sweetness: 2, alcohol: 2, acidity: 4, tannin: 1, sapidity: 4 },
+      "Spumante Charmat": { sweetness: 2, alcohol: 2, acidity: 4, tannin: 1, sapidity: 3 },
+      "Passito / Dolce": { sweetness: 5, alcohol: 4, acidity: 3, tannin: 1, sapidity: 3 },
+      "Liquoroso / Ossidativo": { sweetness: 3, alcohol: 5, acidity: 3, tannin: 1, sapidity: 4 }
+    };
+
+    function getExpectedTasteProfile() {
+      const t = document.getElementById("wineType")?.value || "Rosso";
+      const base = { ...(EXPECTED_TASTE_BY_TYPE[t] || EXPECTED_TASTE_BY_TYPE["Rosso"]) };
+      const zone = (document.getElementById("wineZone")?.value || "").toLowerCase();
+      const name = (document.getElementById("wineName")?.value || "").toLowerCase();
+      if (zone.includes("gallura") || zone.includes("vermentino") || name.includes("vermentino")) {
+        base.sapidity = Math.max(base.sapidity, 4);
+        base.acidity = Math.max(base.acidity, 4);
+      }
+      if (zone.includes("oliena") || zone.includes("mamoiada") || zone.includes("sulcis") || name.includes("cannonau") || name.includes("turriga")) {
+        base.alcohol = Math.max(base.alcohol, 4);
+        base.tannin = Math.max(base.tannin, 4);
+      }
+      if (zone.includes("oristano") || zone.includes("cabras") || name.includes("vernaccia")) {
+        base.sapidity = 5;
+        base.alcohol = Math.max(base.alcohol, 4);
+      }
+      return base;
+    }
+
+    const DEFECTS_BY_STEP = {
+      1: [
+        { id: "def_cork_tca", label: "Odore di tappo / cartone bagnato (TCA)", hint: "Contaminazione del sughero: difetto irreversibile." },
+        { id: "def_cork_soaked", label: "Vino risalito lungo tutto il tappo", hint: "Possibile ingresso di aria e rischio ossidazione." }
+      ],
+      2: [
+        { id: "def_vis_cloudy", label: "Velato, opaco o torbido", hint: "Possibile rifermentazione o difetto di stabilità." },
+        { id: "def_vis_oxidized", label: "Colore mattone spento / ambrato precoce", hint: "Segno di ossidazione o conservazione troppo calda." },
+        { id: "def_vis_flat", label: "Bollicine grossolane o quasi assenti (spumante)", hint: "Perdita di pressione o vino stanco." }
+      ],
+      3: [
+        { id: "def_olf_tca", label: "Sentore di tappo / muffa / cantina umida", hint: "Difetto da sughero contaminato: al ristorante si chiede il cambio." },
+        { id: "def_olf_reduced", label: "Odore di uovo sodo / fiammifero / gomma (ridotto)", hint: "Spesso migliora ossigenando il vino in caraffa." },
+        { id: "def_olf_oxidized", label: "Odore di mela cotta / marsala / nocciola stantia", hint: "Il vino ha preso troppa aria e ha perso freschezza." },
+        { id: "def_olf_vinegar", label: "Spunto acetico / smalto (acidità volatile)", hint: "Nota pungente che compromette l'equilibrio." }
+      ],
+      4: [
+        { id: "def_gus_harsh", label: "Tannino verde, ruvido e allappante", hint: "Astringenza eccessiva che asciuga le gengive." },
+        { id: "def_gus_sharp", label: "Sapore pungente, sbilanciato o acetico", hint: "Eccesso di acidità volatile o bruciore alcolico." },
+        { id: "def_gus_flat", label: "Piatto, acquoso e corto in bocca", hint: "Carenza di struttura, freschezza e persistenza." }
+      ]
+    };
+
+    function renderDefectsBoxes() {
+      [1, 2, 3, 4].forEach(stepNum => {
+        const box = document.getElementById(`defectsStep${stepNum}`);
+        if (!box) return;
+        const items = DEFECTS_BY_STEP[stepNum] || [];
+        box.innerHTML = `
+          <div class="didactic-title" style="color:var(--danger);">⚠️ Caccia alle Anomalie &amp; Difetti (facoltativo)</div>
+          <div class="hint">Segna eventuali difetti riscontrati (anti-contraddizione automatica):</div>
+          <div class="didactic-chips">
+            ${items.map(d => {
+              const active = selectedDefects.has(d.id);
+              return `<button type="button" class="d-chip ${active ? "removed" : ""}" style="${active ? "text-decoration:none;font-weight:700;" : ""}" data-defid="${d.id}" title="${escapeHtml(d.hint)}">${active ? "! " : "+ "}${escapeHtml(d.label)}</button>`;
+            }).join("")}
+          </div>
+        `;
+        box.querySelectorAll("[data-defid]").forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.defid;
+            if (selectedDefects.has(id)) selectedDefects.delete(id);
+            else selectedDefects.add(id);
+            renderDefectsBoxes();
+          };
+        });
+      });
+    }
+
+    function setNarrativeTone(tone) {
+      narrativeTone = tone;
+      document.getElementById("toneProfBtn").classList.toggle("active", tone === "professionale");
+      document.getElementById("toneConvBtn").classList.toggle("active", tone === "conviviale");
+      generateNarrativeReport();
+    }
+
+    function getSelectedDefectsLabels() {
+      const out = [];
+      Object.values(DEFECTS_BY_STEP).forEach(arr => {
+        arr.forEach(d => { if (selectedDefects.has(d.id)) out.push(d); });
+      });
+      return out;
+    }
+
+    function generateNarrativeReport() {
+      const name = document.getElementById("wineName").value.trim() || "questo vino";
+      const vintage = document.getElementById("wineVintage").value.trim();
+      const fullWine = `${name}${vintage ? ` (${vintage})` : ""}`;
+      const type = document.getElementById("wineType").value;
+      const zone = document.getElementById("wineZone").value.trim();
+      const b = computeBalance();
+      const pai = Number(document.getElementById("gusPai").value) || 8;
+      const aromas = Array.from(selectedAromas);
+      const defects = getSelectedDefectsLabels();
+      const expectedTaste = getExpectedTasteProfile();
+
+      const notableDiffs = TASTE_DIMENSIONS
+        .map(d => {
+          const expVal = expectedTaste[d.id] ?? 3;
+          const percVal = tasteValues[d.id] ?? 3;
+          const diff = percVal - expVal;
+          const shortName = d.label.split(" ")[0].toLowerCase();
+          return { shortName, expVal, percVal, diff, absDiff: Math.abs(diff) };
+        })
+        .filter(item => item.absDiff > 0)
+        .sort((a, bItem) => bItem.absDiff - aItem.absDiff)
+        .slice(0, 2);
+
+      const diffSummary = notableDiffs.length
+        ? notableDiffs.map(x => `${x.shortName} (atteso ${x.expVal}/5, percepito ${x.percVal}/5, ${x.diff > 0 ? `+${x.diff}` : x.diff})`).join(" e ")
+        : "punteggi gustativi in linea con le attese (differenza 0)";
+
+      const aromasPart = aromas.length
+        ? `mette in evidenza note di ${aromas.slice(0, 4).join(", ").toLowerCase()}`
+        : "presenta un quadro aromatico essenziale e pulito";
+
+      const actualTemp = parseFloat(document.getElementById("tempActual").value);
+      const targetTemp = parseFloat(document.getElementById("tempTarget").value) || 16;
+      let tempNote = "";
+      if (!isNaN(actualTemp)) {
+        if (actualTemp - targetTemp > 1.5) {
+          tempNote = ` La temperatura di servizio (${actualTemp} °C contro ${targetTemp} °C) accentua la percezione di calore.`;
+        } else if (actualTemp - targetTemp < -1.5) {
+          tempNote = ` La temperatura contenuta (${actualTemp} °C contro ${targetTemp} °C) rende l'apertura più raccolta.`;
+        }
+      }
+
+      const defectNote = defects.length
+        ? ` Si segnala inoltre attenzione per ${defects.map(d => d.label.toLowerCase()).join("; ")}.`
+        : "";
+
+      let text = "";
+      if (narrativeTone === "conviviale") {
+        text = `Nel calice ${fullWine} ${aromasPart}, accompagnando il sorso con ${b.label.toLowerCase()} e una persistenza di ${pai} secondi. Rispetto all'idea di partenza emerge ${diffSummary}.${tempNote}${defectNote} Ottimo a tavola con ${getPairingSuggestion().toLowerCase()}`;
+      } else {
+        text = `All'esame organolettico ${fullWine} (${type}${zone ? `, ${zone}` : ""}) ${aromasPart}. Al palato rivela ${b.label.toLowerCase()} con PAI di ${pai} secondi; il confronto numerico con il profilo atteso evidenzia ${diffSummary}.${tempNote}${defectNote}`;
+      }
+
+      generatedNarrativeHtml = sanitizeCrostaDiPane(text.replace(/\s{2,}/g, " ").trim());
+      renderFinalSummary();
+      showToast("✓ Recensione automatica aggiornata");
+    }
+
+    async function shareTastingSheet() {
+      const name = document.getElementById("wineName").value.trim() || "Vino degustato";
+      const vintage = document.getElementById("wineVintage").value.trim();
+      const score = computeScore();
+      const b = computeBalance();
+      const pairing = getPairingSuggestion();
+      const text = [
+        `🍷 ${name}${vintage ? ` (${vintage})` : ""} — ${score}/100`,
+        generatedNarrativeHtml ? `\n📋 ${generatedNarrativeHtml}` : "",
+        `\n⚖️ ${b.label}`,
+        `\n🍽️ Abbinamento: ${pairing}`,
+        `\n— Gran Sommelier (PG Picciau & M.G. Floris)`
+      ].filter(Boolean).join("\n");
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `Scheda: ${name}`, text });
+          return;
+        } catch (e) {
+          if (e.name === "AbortError") return;
+        }
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("📋 Scheda copiata negli appunti!");
+    }
+
+    function speakTastingSheet() {
+      if (!("speechSynthesis" in window)) {
+        showToast("Sintesi vocale non disponibile su questo dispositivo");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const name = document.getElementById("wineName").value.trim() || "Vino degustato";
+      const score = computeScore();
+      const text = `${name}. Valutazione ${score} su 100. ${generatedNarrativeHtml || computeBalance().label}. Abbinamento consigliato: ${getPairingSuggestion()}`;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "it-IT";
+      utter.rate = 0.96;
+      window.speechSynthesis.speak(utter);
+      showToast("🔊 Lettura vocale avviata");
+    }
+
+let currentStep = 0;
     let selectedAromas = new Set();
     let tasteValues = {};
     let currentExpectationSmell = "";
@@ -2602,6 +2937,7 @@
       document.getElementById("cellarFilterType").addEventListener("change", renderCellar);
       document.getElementById("importJsonInput").addEventListener("change", importCellar);
 
+      renderDefectsBoxes();
       updateBalance();
       updateTempFeedback();
       renderCellar();
@@ -3099,6 +3435,7 @@
         `;
       }
 
+      const expectedTaste = getExpectedTasteProfile();
       let didacticSummaryHtml = "";
       if ((currentExpectationSmell || currentExpectationTaste) && !hideIdentity) {
         didacticSummaryHtml = `
@@ -3107,9 +3444,21 @@
             ${currentExpectationSmell ? `<div class="exp-row"><strong>Olfatto atteso:</strong> ${escapeHtml(currentExpectationSmell)}</div>` : ""}
             ${currentExpectationTaste ? `<div class="exp-row"><strong>Gusto atteso:</strong> ${escapeHtml(currentExpectationTaste)}</div>` : ""}
             <div style="margin-top:8px;font-size:0.85rem;">
-              <div><strong>✓ Confermati nel calice:</strong> ${align.confirmedList.length ? escapeHtml(align.confirmedList.join(", ")) : "nessuno segnato"}</div>
-              <div><strong>+ Aggiunti dal tuo assaggio:</strong> ${align.addedList.length ? escapeHtml(align.addedList.join(", ")) : "nessuno"}</div>
-              <div><strong>✕ Sottratti / non percepiti:</strong> ${align.removedList.length ? escapeHtml(align.removedList.join(", ")) : "nessuno"}</div>
+              <div><strong>✓ Confermati nel calice:</strong> ${align.confirmedList.length ? escapeHtml(align.confirmedList.join(", ")) : "nessuno segnato"} (${align.confirmedList.length}/${currentExpectedTags.length || 0})</div>
+              <div><strong>+ Aggiunti dal tuo assaggio:</strong> ${align.addedList.length ? escapeHtml(align.addedList.join(", ")) : "nessuno"} (${align.addedList.length})</div>
+              <div><strong>✕ Sottratti / non percepiti:</strong> ${align.removedList.length ? escapeHtml(align.removedList.join(", ")) : "nessuno"} (${align.removedList.length})</div>
+              <div style="margin-top:8px;">
+                <strong>Gusto atteso (punteggi e differenza numerica):</strong>
+                <div class="taste-delta-grid">
+                  ${TASTE_DIMENSIONS.map(d => {
+                    const pVal = tasteValues[d.id] || 3;
+                    const eVal = expectedTaste[d.id] ?? 3;
+                    const df = pVal - eVal;
+                    const dfStr = df === 0 ? "0" : (df > 0 ? `+${df}` : `${df}`);
+                    return `<div class="taste-delta-item"><strong>${escapeHtml(d.label.split(" ")[0])}:</strong> atteso ${eVal}/5 · percepito ${pVal}/5 (<strong>diff ${dfStr}</strong>)</div>`;
+                  }).join("")}
+                </div>
+              </div>
             </div>
             ${alignmentHtml}
           </div>
@@ -3139,14 +3488,19 @@
         ${didacticSummaryHtml}
 
         <div class="sensory-block">
-          <div style="font-size:0.86rem;font-weight:700;color:var(--primary);margin-bottom:8px;">Profilo Gustativo & Tattile</div>
+          <div style="font-size:0.86rem;font-weight:700;color:var(--primary);margin-bottom:8px;">Profilo Gustativo &amp; Tattile (Percepito vs Atteso)</div>
           <div class="sensory-bars">
             ${TASTE_DIMENSIONS.map(d => {
               const val = tasteValues[d.id] || 3;
-              return `<div class="s-row">
-                <span>${d.label.split(" ")[0]}</span>
-                <div class="s-track"><div class="s-fill" style="width:${val * 20}%"></div></div>
-                <strong>${val}/5</strong>
+              const expVal = expectedTaste[d.id] ?? 3;
+              const diff = val - expVal;
+              const diffTxt = diff === 0 ? "0" : (diff > 0 ? `+${diff}` : `${diff}`);
+              return `<div class="s-row s-row-enhanced" style="grid-template-columns:110px 1fr 225px;">
+                <div class="s-row-top">
+                  <span style="font-weight:600;">${d.label.split(" ")[0]}</span>
+                  <div class="s-track"><div class="s-fill" style="width:${val * 20}%"></div></div>
+                  <strong style="text-align:right;white-space:nowrap;">${val}/5 <span class="hint">(atteso ${expVal}/5 · diff ${diffTxt})</span></strong>
+                </div>
               </div>`;
             }).join("")}
           </div>
@@ -3170,12 +3524,119 @@
           <div><strong>Gusto & Retrolfatto:</strong> ${escapeHtml(document.getElementById("gusBody").value)}, PAI ${escapeHtml(pai)}s${customGus ? ` — ${escapeHtml(customGus)}` : ""}.</div>
         </div>
 
+        ${generatedNarrativeHtml ? `
+          <div class="sensory-block">
+            <div style="font-size:0.86rem;font-weight:700;color:var(--primary);margin-bottom:4px;">Relazione di Degustazione (${narrativeTone === "conviviale" ? "Stile Conviviale" : "Stile Professionale"})</div>
+            <div style="font-size:0.88rem;line-height:1.52;">${escapeHtml(generatedNarrativeHtml)}</div>
+          </div>
+        ` : ""}
+
+        ${getSelectedDefectsLabels().length ? `
+          <div class="expectation-box" style="border-left-color:var(--danger);background:rgba(166,38,57,0.08);">
+            <strong class="box-title" style="color:var(--danger);">Anomalie / Difetti segnalati</strong>
+            <div>${escapeHtml(getSelectedDefectsLabels().map(d => `${d.label} (${d.hint})`).join(" • "))}</div>
+          </div>
+        ` : ""}
+
         <div class="expectation-box">
           <strong class="box-title">Abbinamenti territoriali consigliati</strong>
           <div>${escapeHtml(getPairingSuggestion())}</div>
         </div>
       `;
       syncPrintGlossaryOption();
+    }
+
+    function generateSmartWineryReview() {
+      const prod = (document.getElementById("revWineryName").value.trim() || document.getElementById("wineProducer").value.trim());
+      const zone = (document.getElementById("revWineryLocation").value.trim() || document.getElementById("wineZone").value.trim());
+      const wName = document.getElementById("wineName").value.trim() || "Vino degustato";
+      const vintage = document.getElementById("wineVintage").value.trim();
+      const type = document.getElementById("wineType").value;
+      const grape = document.getElementById("wineGrape").value.trim();
+      const score = computeScore();
+      const pai = Number(document.getElementById("gusPai").value) || 8;
+      const b = computeBalance();
+      const aromas = Array.from(selectedAromas);
+      const defects = getSelectedDefectsLabels();
+      const expectedTaste = getExpectedTasteProfile();
+      const labelFull = `${wName}${vintage ? ` (${vintage})` : ""}`;
+
+      if (prod) document.getElementById("revWineryName").value = prod;
+      if (zone) document.getElementById("revWineryLocation").value = zone;
+
+      // Raccogli anche eventuali altri vini della stessa cantina già salvati in Cantina
+      const wineryKey = (prod || "").toLowerCase();
+      const sameWineryOthers = wineryKey
+        ? cellar.filter(item => {
+            const p1 = (item.producer || "").toLowerCase();
+            const p2 = (item.revWineryName || "").toLowerCase();
+            return (p1.includes(wineryKey) || p2.includes(wineryKey)) && (item.name || "").toLowerCase() !== wName.toLowerCase();
+          })
+        : [];
+
+      const totalCount = 1 + sameWineryOthers.length;
+      const avgScore = totalCount > 1
+        ? Math.round((score + sameWineryOthers.reduce((acc, x) => acc + (Number(x.score) || 85), 0)) / totalCount)
+        : score;
+
+      // 1. Profilo automatico della cantina
+      const wineryTitle = prod ? `La cantina ${prod}` : "La cantina produttiva";
+      const zonePhrase = zone ? ` (${zone})` : "";
+      const styleFocus = grape
+        ? `mostra un'impronta territoriale centrata su ${grape}`
+        : `esprime un'identità territoriale coerente nella tipologia ${type.toLowerCase()}`;
+      const collectionPhrase = totalCount > 1
+        ? `Su ${totalCount} etichette degustate in archivio registra una media qualitativa di ${avgScore}/100, confermando continuità stilistica e pulizia espressiva.`
+        : `All'assaggio evidenzia pulizia esecutiva, leggibilità varietale e buona corrispondenza con il territorio (valutazione ${score}/100).`;
+
+      document.getElementById("revWineryProfile").value =
+        `${wineryTitle}${zonePhrase} ${styleFocus}. ${collectionPhrase}`;
+
+      // 2. Recensione automatica del vino / dei vini assaggiati (con punteggi tra parentesi)
+      const diffs = TASTE_DIMENSIONS
+        .map(d => {
+          const eV = expectedTaste[d.id] ?? 3;
+          const pV = tasteValues[d.id] ?? 3;
+          const df = pV - eV;
+          return { name: d.label.split(" ")[0].toLowerCase(), eV, pV, df, abs: Math.abs(df) };
+        })
+        .filter(x => x.abs > 0)
+        .sort((a, z) => z.abs - a.abs)
+        .slice(0, 2);
+
+      const deltaText = diffs.length
+        ? diffs.map(x => `${x.name} atteso ${x.eV}/5 · percepito ${x.pV}/5 · diff ${x.df > 0 ? `+${x.df}` : x.df}`).join("; ")
+        : "parametri gustativi in linea con le attese (diff 0)";
+
+      const aromaPhrase = aromas.length
+        ? `note di ${aromas.slice(0, 4).join(", ").toLowerCase()}`
+        : "profilo olfattivo franco e ordinato";
+
+      const defectPhrase = defects.length
+        ? ` [Attenzione: ${defects.map(d => d.label.toLowerCase()).join(", ")}]`
+        : "";
+
+      const currentWineLine = `• ${labelFull} (${score}/100): ${aromaPhrase}; ${b.label.toLowerCase()} (${deltaText}), PAI ${pai}s.${defectPhrase}`;
+
+      const otherLines = sameWineryOthers.map(c => {
+        const t = `${c.name || "Vino"}${c.vintage ? ` (${c.vintage})` : ""}`;
+        const sc = c.score ? `${c.score}/100` : "n.d.";
+        const bal = c.balanceLabel ? c.balanceLabel.toLowerCase() : "profilo equilibrato";
+        const p = c.pai ? `, PAI ${c.pai}s` : "";
+        return `• ${t} (${sc}): ${bal}${p}.`;
+      });
+
+      document.getElementById("revWinesTasted").value = [currentWineLine, ...otherLines].join("\n");
+
+      // 3. A cosa sono adatti (combinando gli abbinamenti del vino corrente e di eventuali altri vini della cantina)
+      const pairingsSet = new Set([getPairingSuggestion()]);
+      sameWineryOthers.forEach(c => {
+        const p = (c.revSuitableFor || c.pairing || "").trim();
+        if (p) pairingsSet.add(p);
+      });
+      document.getElementById("revSuitableFor").value = Array.from(pairingsSet).join(" | ");
+
+      showToast("✨ Recensione cantina e vini generata!");
     }
 
     function prefillWineryFromWine() {
@@ -3265,7 +3726,10 @@
         revWineryLocation: document.getElementById("revWineryLocation").value.trim(),
         revWineryProfile: document.getElementById("revWineryProfile").value.trim(),
         revWinesTasted: document.getElementById("revWinesTasted").value.trim(),
-        revSuitableFor: document.getElementById("revSuitableFor").value.trim()
+        revSuitableFor: document.getElementById("revSuitableFor").value.trim(),
+        narrativeText: generatedNarrativeHtml,
+        narrativeTone: narrativeTone,
+        defects: Array.from(selectedDefects)
       };
       cellar.unshift(entry);
       localStorage.setItem("gran_sommelier_cellar_v4", JSON.stringify(cellar));
@@ -3339,9 +3803,12 @@
       list.innerHTML = filtered.map(item => `
         <div class="cellar-item">
           <div class="cellar-top">
-            <div>
-              <strong>${escapeHtml(item.name)} ${item.vintage ? `(${escapeHtml(item.vintage)})` : ""}</strong>
-              <div class="hint">📅 ${escapeHtml(item.dateTime || "")}</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              ${item.labelThumb ? `<img src="${item.labelThumb}" alt="" style="width:42px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--border);flex-shrink:0;" />` : ""}
+              <div>
+                <strong>${escapeHtml(item.name)} ${item.vintage ? `(${escapeHtml(item.vintage)})` : ""}</strong>
+                <div class="hint">📅 ${escapeHtml(item.dateTime || "")}</div>
+              </div>
             </div>
             <span class="tag">${item.score || 85}/100</span>
           </div>
@@ -3378,6 +3845,10 @@
       document.getElementById("revWineryProfile").value = item.revWineryProfile || "";
       document.getElementById("revWinesTasted").value = item.revWinesTasted || "";
       document.getElementById("revSuitableFor").value = item.revSuitableFor || "";
+      generatedNarrativeHtml = item.narrativeText || "";
+      narrativeTone = item.narrativeTone || "professionale";
+      selectedDefects = new Set(item.defects || []);
+      renderDefectsBoxes();
       if (item.taste) {
         Object.keys(item.taste).forEach(k => setTasteDimension(k, item.taste[k]));
       }
@@ -3515,6 +3986,9 @@
       });
       document.getElementById("tastingDateTime").value = formatItalianDateTime(new Date());
       selectedAromas.clear();
+      selectedDefects.clear();
+      generatedNarrativeHtml = "";
+      renderDefectsBoxes();
       syncAromaChipButtons();
       TASTE_DIMENSIONS.forEach(d => setTasteDimension(d.id, d.default));
       goStep(0);
