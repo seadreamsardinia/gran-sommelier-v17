@@ -1759,7 +1759,7 @@
 
     <!-- CREDITI AUTORE CENTRATI -->
     <footer class="app-footer">
-      <strong>Gran Sommelier</strong> — Realizzata da <strong>Piergiorgio Picciau</strong> con la consulenza e supervisione di <strong>Maria Grazia Floris</strong> - diritti riservati
+      <strong>Gran Sommelier — v17</strong> · Realizzata da <strong>Piergiorgio Picciau</strong> con la consulenza e supervisione di <strong>Maria Grazia Floris</strong> — diritti riservati
     </footer>
   </main>
 
@@ -3290,7 +3290,6 @@ let currentStep = 0;
         };
       }
 
-      // Se l'utente non ha ancora verificato i descrittori (es. inesperienza o assaggio rapido), non penalizziamo
       if (checkedCount === 0) {
         return {
           hasReference: true,
@@ -3303,11 +3302,22 @@ let currentStep = 0;
         };
       }
 
-      // Calcolo calibrato: premia i descrittori confermati e l'esplorazione (aggiunti), senza trattare l'inesperienza come errore
+      // Quota confermati (0..55 pt) + coerenza gusto percepito vs atteso (0..25 pt) + base assenza smentite (20 pt) - penalità solo per descrittori sottratti (✕)
       const confirmationRatio = confirmedList.length / totalExpected;
-      const explorationBonus = Math.min(0.15, addedList.length * 0.05);
-      const removalPenalty = (removedList.length / totalExpected) * 0.25;
-      const rawPct = Math.round(Math.min(100, Math.max(35, (confirmationRatio * 85 + 15 + explorationBonus * 100 - removalPenalty * 100))));
+      const expectedTaste = getExpectedTasteProfile();
+      const maxTasteDiff = TASTE_DIMENSIONS.length * 4;
+      const sumTasteDiff = TASTE_DIMENSIONS.reduce((acc, d) => {
+        const pVal = tasteValues[d.id] ?? 3;
+        const eVal = expectedTaste[d.id] ?? 3;
+        return acc + Math.abs(pVal - eVal);
+      }, 0);
+      const tasteAlignmentRatio = Math.max(0, 1 - (sumTasteDiff / maxTasteDiff));
+      const explorationBonus = Math.min(8, addedList.length * 2.5);
+      const removalPenalty = (removedList.length / totalExpected) * 35;
+
+      const rawPct = Math.round(
+        Math.min(100, Math.max(35, (confirmationRatio * 55) + (tasteAlignmentRatio * 25) + 20 + explorationBonus - removalPenalty))
+      );
 
       let confidenceLabel = "Alta aderenza al profilo tipico";
       let explanation = "Le sensazioni rilevate nel calice rispecchiano molto bene il carattere atteso per questa tipologia e terroir.";
@@ -3320,7 +3330,7 @@ let currentStep = 0;
         explanation = "Il calice mostra sfumature diverse dall'ipotesi di partenza: può dipendere dall'annata, dall'affinamento, dalla temperatura di servizio oppure dalla sensibilità individuale di chi assaggia.";
       } else if (rawPct < 80) {
         confidenceLabel = "Buona coerenza con sfumature personali";
-        explanation = "Riconosciuti diversi tratti tipici del vino, affiancati da percezioni personali che arricchiscono la lettura del calice.";
+        explanation = "Riconosciuti diversi tratti tipici del vino, affiancati da percezioni personali e parametri gustativi coerenti con il profilo atteso.";
       }
 
       return {
